@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f0f1a">
+<title>HAPPY WORKS</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0f1a;--bg2:#1a1a2e;--bg3:#242438;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
+  --text:#f0f0f0;--text2:#888;--text3:#444;
+  --accent:#ff6b9d;--accent-dim:rgba(255,107,157,0.12);
+  --green:#3ddc84;--green-dim:rgba(61,220,132,0.12);
+  --yellow:#ffd93d;--yellow-dim:rgba(255,217,61,0.12);
+  --blue:#60a5fa;--blue-dim:rgba(96,165,250,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+  --red:#ff6b6b;--red-dim:rgba(255,107,107,0.12);
+  --radius:14px;--radius-sm:10px;
+  --font:'Noto Sans JP',sans-serif;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;}
+body{padding-bottom:72px;}
+
+.demo-bar{background:rgba(255,217,61,0.12);border-bottom:0.5px solid rgba(255,217,61,0.25);padding:6px 16px;text-align:center;font-size:11px;color:var(--yellow);}
+
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;}
+.logo{font-size:17px;font-weight:700;color:var(--accent);}
+.logo-icon{margin-right:6px;}
+
+.page{display:none;padding:0 16px 16px;}
+.page.active{display:block;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.sc{background:var(--bg2);border:0.5px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;}
+.sc-label{font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;line-height:1.4;}
+.sc-val{font-size:22px;font-weight:700;font-family:var(--mono);}
+
+/* SCHOOL FILTER */
+.school-filter{margin-bottom:12px;}
+.school-filter select{width:100%;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:14px;padding:10px 12px;outline:none;-webkit-appearance:none;}
+
+/* USER CARDS */
+.cards{display:flex;flex-direction:column;gap:10px;}
+.ucard{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.ucard:active{opacity:0.8;}
+.ucard.arrived{border-color:rgba(61,220,132,0.4);}
+.ucard.done{opacity:0.55;}
+.ucard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.ucard-name{font-size:16px;font-weight:700;}
+.ucard-sub{font-size:11px;color:var(--text2);margin-top:2px;}
+
+.badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.bw{background:var(--yellow-dim);color:var(--yellow);}
+.bp{background:var(--blue-dim);color:var(--blue);}
+.ba{background:var(--green-dim);color:var(--green);}
+.bd{background:var(--purple-dim);color:var(--purple);}
+.bn{background:rgba(255,255,255,0.05);color:var(--text3);}
+
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tbtn{padding:11px 6px;border-radius:var(--radius-sm);text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent;border:none;}
+.tbtn:active{opacity:0.7;}
+.tbtn .ti{font-size:14px;}
+.tbtn .tl{font-size:9px;opacity:0.75;}
+.tbtn .tt{font-family:var(--mono);font-size:13px;font-weight:700;}
+.t1{background:var(--blue-dim);color:var(--blue);border:0.5px solid rgba(96,165,250,0.3);}
+.t2{background:var(--green-dim);color:var(--green);border:0.5px solid rgba(61,220,132,0.3);}
+.t3{background:var(--purple-dim);color:var(--purple);border:0.5px solid rgba(167,139,250,0.3);}
+.t4{background:var(--accent-dim);color:var(--accent);border:0.5px solid rgba(255,107,157,0.3);}
+.tbtn.rec{opacity:0.6;}
+
+.ucard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border);}
+.stay{font-size:12px;color:var(--text2);}
+.fee{font-size:15px;font-weight:700;font-family:var(--mono);color:var(--accent);}
+
+/* PANEL */
+.panel{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:12px;}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:0.5px solid var(--border);}
+.pt{font-size:13px;font-weight:600;}
+.pb{padding:14px;}
+
+/* TABLE */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap;}
+th{text-align:left;padding:8px 10px;font-weight:500;color:var(--text2);border-bottom:0.5px solid var(--border);font-size:10px;text-transform:uppercase;}
+td{padding:10px;border-bottom:0.5px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+
+/* FORM */
+.ff{margin-bottom:12px;}
+.ff label{display:block;font-size:10px;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;}
+.ff input,.ff select{width:100%;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:14px;padding:11px 12px;outline:none;-webkit-appearance:none;}
+
+/* BTN */
+.btn{display:block;width:100%;padding:13px;border-radius:var(--radius-sm);border:none;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;}
+.btn:active{opacity:0.8;}
+.btn-a{background:var(--accent);color:#fff;}
+.btn-g{background:var(--bg3);color:var(--text2);border:0.5px solid var(--border2);}
+.btn-d{background:var(--red-dim);color:var(--red);border:0.5px solid rgba(255,107,107,0.3);}
+.btn-sm{padding:7px 12px;font-size:12px;width:auto;display:inline-block;}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;height:64px;background:rgba(15,15,26,0.96);backdrop-filter:blur(20px);border-top:0.5px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom,0);}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:transparent;cursor:pointer;color:var(--text3);font-family:var(--font);font-size:10px;-webkit-tap-highlight-color:transparent;padding:8px 4px;}
+.ni:active{opacity:0.7;}
+.ni.on{color:var(--accent);}
+.ni-icon{font-size:22px;line-height:1;}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;align-items:flex-end;}
+.overlay.open{display:flex;}
+.sheet{background:var(--bg2);border-radius:20px 20px 0 0;padding:16px 16px 40px;width:100%;max-height:80vh;overflow-y:auto;}
+.sheet-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 14px;}
+.sheet-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:16px;}
+.sopt{display:flex;align-items:center;gap:12px;padding:15px 14px;border-radius:var(--radius-sm);border:0.5px solid var(--border2);background:var(--bg3);margin-bottom:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.sopt:active{opacity:0.7;}
+.sopt.rdone{opacity:0.5;}
+.sopt-check{font-size:18px;width:24px;text-align:center;}
+.sopt-label{font-size:15px;font-weight:600;flex:1;}
+.sopt-time{font-size:12px;color:var(--text2);font-family:var(--mono);}
+.cancel{width:100%;margin-top:10px;padding:14px;border-radius:var(--radius-sm);border:0.5px solid var(--border2);background:transparent;color:var(--text2);font-family:var(--font);font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.cancel:active{opacity:0.7;}
+
+.empty{text-align:center;padding:40px 20px;color:var(--text3);font-size:14px;line-height:1.8;}
+.ptitle{font-size:20px;font-weight:700;margin-bottom:14px;}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">🎮 デモモード — データはブラウザに保存（Supabase接続なし）</div>
+
+<!-- 打刻モーダル -->
+<div class="overlay" id="stamp-overlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="sheet-name"></div>
+    <div id="sheet-opts"></div>
+    <button class="cancel" id="cancel-stamp">キャンセル</button>
+  </div>
+</div>
+
+<!-- 利用者追加モーダル -->
+<div class="overlay" id="add-overlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">利用者を追加</div>
+    <div class="ff"><label>利用者名</label><input type="text" id="u-name" placeholder="山田 太郎"></div>
+    <div class="ff"><label>校舎</label>
+      <select id="u-school">
+        <option value="">選択してください</option>
+        <option>清武校</option><option>宮崎校</option><option>大塚校</option><option>住吉校</option>
+      </select>
+    </div>
+    <div class="ff"><label>時間単価（円/時間）</label><input type="number" id="u-rate" placeholder="800" min="0"></div>
+    <button class="btn btn-a" id="do-add-user">＋ 追加する</button>
+    <button class="cancel" id="cancel-add">キャンセル</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo"><span class="logo-icon">🌟</span>HAPPY WORKS</div>
+  <div id="header-right"></div>
+</div>
+
+<!-- PAGE: 送迎 -->
+<div id="page-today" class="page active">
+  <div class="school-filter">
+    <select id="filter-school">
+      <option value="">全校舎</option>
+      <option>清武校</option><option>宮崎校</option><option>大塚校</option><option>住吉校</option>
+    </select>
+  </div>
+  <div class="stats">
+    <div class="sc"><div class="sc-label">本日利用</div><div class="sc-val" style="color:var(--accent)" id="s-total">0</div></div>
+    <div class="sc"><div class="sc-label">待ち</div><div class="sc-val" style="color:var(--yellow)" id="s-wait">0</div></div>
+    <div class="sc"><div class="sc-label">在室</div><div class="sc-val" style="color:var(--green)" id="s-in">0</div></div>
+    <div class="sc"><div class="sc-label">完了</div><div class="sc-val" style="color:var(--text2)" id="s-done">0</div></div>
+  </div>
+  <div class="cards" id="cards"></div>
+</div>
+
+<!-- PAGE: 記録 -->
+<div id="page-records" class="page">
+  <div class="ptitle">📋 利用記録</div>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <input type="date" id="rec-date" style="flex:1;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:13px;padding:9px 10px;outline:none;">
+    <button class="btn btn-a btn-sm" id="do-csv">↓ CSV</button>
+  </div>
+  <div class="panel"><div class="tw"><table>
+    <thead><tr><th>利用者</th><th>校舎</th><th>迎え</th><th>到着</th><th>出発</th><th>完了</th><th>滞在</th><th>料金</th></tr></thead>
+    <tbody id="rec-tbody"></tbody>
+  </table></div>
+  <div id="rec-empty" class="empty">この日の記録はありません</div></div>
+</div>
+
+<!-- PAGE: レポート -->
+<div id="page-report" class="page">
+  <div class="ptitle">📊 月次レポート</div>
+  <div class="ff"><input type="month" id="rep-month" style="width:100%;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:14px;padding:10px 12px;outline:none;"></div>
+  <div class="stats" id="rep-stats" style="grid-template-columns:1fr 1fr;margin-bottom:12px"></div>
+  <div class="panel"><div class="tw"><table>
+    <thead><tr><th>利用者</th><th>校舎</th><th>日数</th><th>滞在</th><th>料金</th></tr></thead>
+    <tbody id="rep-tbody"></tbody>
+  </table></div>
+  <div id="rep-empty" class="empty" style="display:none">データがありません</div></div>
+</div>
+
+<!-- PAGE: 利用者 -->
+<div id="page-users" class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div class="ptitle" style="margin-bottom:0">👦 利用者管理</div>
+    <button class="btn btn-a btn-sm" id="open-add">＋ 追加</button>
+  </div>
+  <div class="panel"><div class="tw"><table>
+    <thead><tr><th>名前</th><th>校舎</th><th>単価</th><th></th></tr></thead>
+    <tbody id="users-tbody"></tbody>
+  </table></div>
+  <div id="users-empty" class="empty">利用者を追加してください</div></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="ni on" id="nav-today"><span class="ni-icon">🚐</span>送迎</button>
+  <button class="ni" id="nav-records"><span class="ni-icon">📋</span>記録</button>
+  <button class="ni" id="nav-report"><span class="ni-icon">📊</span>レポート</button>
+  <button class="ni" id="nav-users"><span class="ni-icon">👦</span>利用者</button>
+</nav>
+
+<script>
+// ---- DATA ----
+function load(k){ try{return JSON.parse(localStorage.getItem('hw3_'+k))||[];}catch(e){return [];} }
+function save(k,d){ localStorage.setItem('hw3_'+k,JSON.stringify(d)); }
+let users=load('u'), logs=load('l'), curUser=null;
+if(!users.length){
+  users=[
+    {id:'U1',name:'山田 太郎',school:'清武校',rate:800},
+    {id:'U2',name:'佐藤 花子',school:'清武校',rate:800},
+    {id:'U3',name:'田中 健一',school:'宮崎校',rate:700},
+    {id:'U4',name:'鈴木 あい',school:'大塚校',rate:750},
+    {id:'U5',name:'高橋 りく',school:'住吉校',rate:800},
+  ];
+  save('u',users);
+}
+
+function today(){ return new Date().toISOString().slice(0,10); }
+function fT(d){ if(!d)return '-'; const x=new Date(d); return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'); }
+function fD(s){ const p=s.split('-'); return p[0]+'/'+p[1]+'/'+p[2]; }
+function fMin(m){ if(!m||m<=0)return '-'; const h=Math.floor(m/60),n=Math.round(m%60); return h?`${h}h${n}m`:`${n}m`; }
+function fee(m,r){ return m&&r?Math.round((m/60)*r):0; }
+function getLog(uid){ return logs.find(l=>l.uid===uid&&l.date===today())||null; }
+function status(log){
+  if(!log)return 'w';
+  if(log.dn)return 'n'; if(log.de)return 'd'; if(log.ar)return 'a'; if(log.pk)return 'p'; return 'w';
+}
+function badge(s){
+  const m={w:['bw','待ち'],p:['bp','送迎中'],a:['ba','在室'],d:['bd','帰宅中'],n:['bn','完了']};
+  const [c,l]=m[s];
+  return `<span class="badge ${c}">${l}</span>`;
+}
+
+// ---- NAV ----
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('on');
+  // header right
+  const hr=document.getElementById('header-right');
+  hr.innerHTML='';
+  if(id==='today') renderCards();
+  if(id==='records'){ if(!document.getElementById('rec-date').value) document.getElementById('rec-date').value=today(); renderRecs(); }
+  if(id==='report') renderRep();
+  if(id==='users') renderUsers();
+}
+
+// ---- CARDS ----
+function renderCards(){
+  const sch=document.getElementById('filter-school').value;
+  const fil=sch?users.filter(u=>u.school===sch):users;
+  let w=0,a=0,dn=0;
+  users.forEach(u=>{ const s=status(getLog(u.id)); if(s==='w')w++; else if(s==='a')a++; else if(s==='n')dn++; });
+  document.getElementById('s-total').textContent=users.length;
+  document.getElementById('s-wait').textContent=w;
+  document.getElementById('s-in').textContent=a;
+  document.getElementById('s-done').textContent=dn;
+  const el=document.getElementById('cards');
+  if(!fil.length){ el.innerHTML='<div class="empty">利用者が登録されていません<br><small>「利用者」タブから追加</small></div>'; return; }
+  el.innerHTML=fil.map(u=>{
+    const log=getLog(u.id), s=status(log);
+    const pt=log?.pk?fT(log.pk):'', at=log?.ar?fT(log.ar):'', dt=log?.de?fT(log.de):'', nt=log?.dn?fT(log.dn):'';
+    let sm=log?.sm||0; if(log?.ar&&!log?.de) sm=Math.round((Date.now()-new Date(log.ar))/60000);
+    const f=log?.fee||0;
+    return `<div class="ucard${s==='a'?' arrived':s==='n'?' done':''}" onclick="openSheet('${u.id}')">
+      <div class="ucard-top">
+        <div><div class="ucard-name">👦 ${u.name}</div><div class="ucard-sub">${u.school} · ¥${u.rate}/h</div></div>
+        ${badge(s)}
+      </div>
+      <div class="tgrid">
+        <div class="tbtn t1${pt?' rec':''}"><span class="ti">🚐</span><span class="tl">ピックアップ</span><span class="tt">${pt||'--:--'}</span></div>
+        <div class="tbtn t2${at?' rec':''}"><span class="ti">🏠</span><span class="tl">センター到着</span><span class="tt">${at||'--:--'}</span></div>
+        <div class="tbtn t3${dt?' rec':''}"><span class="ti">🚐</span><span class="tl">帰宅出発</span><span class="tt">${dt||'--:--'}</span></div>
+        <div class="tbtn t4${nt?' rec':''}"><span class="ti">✅</span><span class="tl">送迎完了</span><span class="tt">${nt||'--:--'}</span></div>
+      </div>
+      <div class="ucard-foot">
+        <div class="stay">${sm>0?'滞在: '+fMin(sm):s==='n'?'完了':'タップして打刻'}</div>
+        <div class="fee">${f>0?'¥'+f.toLocaleString():''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ---- STAMP SHEET ----
+function openSheet(uid){
+  curUser=uid;
+  const u=users.find(x=>x.id===uid);
+  const log=getLog(uid);
+  document.getElementById('sheet-name').textContent='👦 '+u.name;
+  const opts=[
+    {f:'pk',icon:'🚐',label:'ピックアップ',t:log?.pk?fT(log.pk):''},
+    {f:'ar',icon:'🏠',label:'センター到着',t:log?.ar?fT(log.ar):''},
+    {f:'de',icon:'🚐',label:'帰宅出発',t:log?.de?fT(log.de):''},
+    {f:'dn',icon:'✅',label:'送迎完了',t:log?.dn?fT(log.dn):''},
+  ];
+  document.getElementById('sheet-opts').innerHTML=opts.map(o=>`
+    <div class="sopt${o.t?' rdone':''}" onclick="doStamp('${o.f}')">
+      <span class="sopt-check">${o.t?'✓':'○'}</span>
+      <span class="sopt-label">${o.icon} ${o.label}</span>
+      <span class="sopt-time">${o.t||'タップで記録'}</span>
+    </div>`).join('');
+  document.getElementById('stamp-overlay').classList.add('open');
+}
+function closeSheet(){ document.getElementById('stamp-overlay').classList.remove('open'); curUser=null; }
+
+function doStamp(field){
+  const u=users.find(x=>x.id===curUser);
+  const now=new Date().toISOString();
+  let log=getLog(curUser);
+  if(!log){ log={id:'L'+Date.now(),uid:u.id,name:u.name,school:u.school,rate:u.rate,date:today(),pk:null,ar:null,de:null,dn:null,sm:0,fee:0}; logs.push(log); }
+  log[field]=now;
+  if(field==='de'&&log.ar){ log.sm=Math.round((new Date()-new Date(log.ar))/60000); log.fee=fee(log.sm,u.rate); }
+  save('l',logs);
+  closeSheet();
+  renderCards();
+  if(navigator.vibrate) navigator.vibrate(60);
+}
+
+// ---- RECORDS ----
+function renderRecs(){
+  const date=document.getElementById('rec-date').value||today();
+  const fil=logs.filter(l=>l.date===date);
+  const tbody=document.getElementById('rec-tbody');
+  const empty=document.getElementById('rec-empty');
+  if(!fil.length){ tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  tbody.innerHTML=fil.map(r=>`<tr>
+    <td><b>${r.name}</b></td><td style="color:var(--text2)">${r.school}</td>
+    <td style="font-family:var(--mono)">${fT(r.pk)}</td>
+    <td style="font-family:var(--mono);color:var(--green)">${fT(r.ar)}</td>
+    <td style="font-family:var(--mono);color:var(--purple)">${fT(r.de)}</td>
+    <td style="font-family:var(--mono)">${fT(r.dn)}</td>
+    <td style="font-family:var(--mono)">${fMin(r.sm)}</td>
+    <td style="font-family:var(--mono);color:var(--accent)">${r.fee?'¥'+r.fee.toLocaleString():'-'}</td>
+  </tr>`).join('');
+}
+function doCSV(){
+  if(!logs.length){ alert('データがありません'); return; }
+  const h='日付,利用者,校舎,ピックアップ,到着,出発,完了,滞在(分),料金';
+  const rows=logs.map(r=>`${r.date},${r.name},${r.school},${fT(r.pk)},${fT(r.ar)},${fT(r.de)},${fT(r.dn)},${r.sm||0},${r.fee||0}`);
+  const csv='\uFEFF'+[h,...rows].join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='HAPPYWORKS.csv'; a.click();
+}
+
+// ---- REPORT ----
+function renderRep(){
+  const m=document.getElementById('rep-month').value; if(!m)return;
+  const fil=logs.filter(l=>l.date.startsWith(m));
+  const tf=fil.reduce((s,l)=>s+(l.fee||0),0), tm=fil.reduce((s,l)=>s+(l.sm||0),0);
+  document.getElementById('rep-stats').innerHTML=`
+    <div class="sc"><div class="sc-label">利用件数</div><div class="sc-val" style="color:var(--accent)">${fil.length}</div></div>
+    <div class="sc"><div class="sc-label">合計料金</div><div class="sc-val" style="color:var(--green);font-size:16px">¥${tf.toLocaleString()}</div></div>
+    <div class="sc"><div class="sc-label">合計滞在</div><div class="sc-val" style="color:var(--blue);font-size:16px">${Math.floor(tm/60)}h${tm%60}m</div></div>
+    <div class="sc"><div class="sc-label">利用者数</div><div class="sc-val" style="color:var(--purple)">${new Set(fil.map(l=>l.uid)).size}</div></div>`;
+  const byU={};
+  fil.forEach(l=>{ if(!byU[l.uid]) byU[l.uid]={name:l.name,school:l.school,d:0,m:0,f:0}; byU[l.uid].d++; byU[l.uid].m+=l.sm||0; byU[l.uid].f+=l.fee||0; });
+  const entries=Object.values(byU);
+  const tbody=document.getElementById('rep-tbody');
+  const empty=document.getElementById('rep-empty');
+  if(!entries.length){ tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  tbody.innerHTML=entries.map(u=>`<tr>
+    <td><b>${u.name}</b></td><td style="color:var(--text2)">${u.school}</td>
+    <td style="font-family:var(--mono)">${u.d}日</td>
+    <td style="font-family:var(--mono)">${fMin(u.m)}</td>
+    <td style="font-family:var(--mono);color:var(--accent)">¥${u.f.toLocaleString()}</td>
+  </tr>`).join('');
+}
+
+// ---- USERS ----
+function openAddModal(){ document.getElementById('add-overlay').classList.add('open'); }
+function closeAddModal(){ document.getElementById('add-overlay').classList.remove('open'); }
+function doAddUser(){
+  const name=document.getElementById('u-name').value.trim();
+  const school=document.getElementById('u-school').value;
+  const rate=parseInt(document.getElementById('u-rate').value)||0;
+  if(!name||!school){ alert('名前と校舎は必須です'); return; }
+  users.push({id:'U'+Date.now(),name,school,rate}); save('u',users);
+  document.getElementById('u-name').value=''; document.getElementById('u-rate').value='';
+  closeAddModal(); renderUsers();
+}
+function delUser(id){ if(!confirm('削除しますか？'))return; users=users.filter(u=>u.id!==id); save('u',users); renderUsers(); }
+function renderUsers(){
+  const tbody=document.getElementById('users-tbody');
+  const empty=document.getElementById('users-empty');
+  if(!users.length){ tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  tbody.innerHTML=users.map(u=>`<tr>
+    <td><b>${u.name}</b></td>
+    <td style="color:var(--text2);font-size:11px">${u.school}</td>
+    <td style="font-family:var(--mono);font-size:11px">¥${u.rate}/h</td>
+    <td><button class="btn btn-d btn-sm" onclick="delUser('${u.id}')">削除</button></td>
+  </tr>`).join('');
+}
+
+// ---- EVENT BINDINGS ----
+document.getElementById('nav-today').onclick=function(){ showPage('today'); };
+document.getElementById('nav-records').onclick=function(){ showPage('records'); };
+document.getElementById('nav-report').onclick=function(){ showPage('report'); };
+document.getElementById('nav-users').onclick=function(){ showPage('users'); };
+document.getElementById('cancel-stamp').onclick=closeSheet;
+document.getElementById('stamp-overlay').onclick=function(e){ if(e.target===this) closeSheet(); };
+document.getElementById('cancel-add').onclick=closeAddModal;
+document.getElementById('add-overlay').onclick=function(e){ if(e.target===this) closeAddModal(); };
+document.getElementById('do-add-user').onclick=doAddUser;
+document.getElementById('open-add').onclick=openAddModal;
+document.getElementById('do-csv').onclick=doCSV;
+document.getElementById('filter-school').onchange=renderCards;
+document.getElementById('rec-date').onchange=renderRecs;
+document.getElementById('rep-month').onchange=renderRep;
+
+// ---- INIT ----
+(function(){
+  const now=new Date();
+  document.getElementById('rec-date').value=today();
+  document.getElementById('rep-month').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  renderCards();
+  renderRep();
+  setInterval(function(){ if(document.getElementById('page-today').classList.contains('active')) renderCards(); },15000);
+})();
+</script>
+</body>
+</html>
