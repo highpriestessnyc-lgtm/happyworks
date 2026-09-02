@@ -26,28 +26,28 @@
 html,body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;}
 body{padding-bottom:72px;}
 
-.demo-bar{background:rgba(255,217,61,0.12);border-bottom:0.5px solid rgba(255,217,61,0.25);padding:6px 16px;text-align:center;font-size:11px;color:var(--yellow);}
-.header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px;}
-.logo{font-size:17px;font-weight:700;color:var(--accent);}
+.top-bar{background:var(--bg2);border-bottom:0.5px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-size:16px;font-weight:700;color:var(--accent);}
+.capacity-row{display:flex;gap:4px;align-items:center;}
+.cap-btn{font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px;border:0.5px solid var(--border2);background:transparent;color:var(--text2);font-family:var(--font);cursor:pointer;}
+.cap-btn.on{background:var(--accent-dim);color:var(--accent);border-color:rgba(255,107,157,0.4);}
+.cap-label{font-size:10px;color:var(--text2);margin-right:4px;}
 
 .page{display:none;padding:0 16px 16px;}
 .page.active{display:block;}
-.ptitle{font-size:20px;font-weight:700;margin-bottom:14px;}
+.ptitle{font-size:20px;font-weight:700;margin-bottom:14px;padding-top:14px;}
 
-/* STATS */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.stats2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
 .sc{background:var(--bg2);border:0.5px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;}
 .sc-label{font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;line-height:1.4;}
 .sc-val{font-size:20px;font-weight:700;font-family:var(--mono);}
-.stats2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
 
-/* FILTER */
-.filter-row{display:flex;gap:8px;margin-bottom:12px;align-items:center;}
+.filter-row{display:flex;gap:8px;margin-bottom:12px;align-items:center;padding-top:12px;}
 .filter-row select{flex:1;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:13px;padding:9px 10px;outline:none;-webkit-appearance:none;}
 .filter-row button{background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text2);font-family:var(--font);font-size:12px;padding:9px 12px;cursor:pointer;white-space:nowrap;}
 .filter-row button.on{background:var(--accent-dim);color:var(--accent);border-color:rgba(255,107,157,0.4);}
 
-/* USER CARDS */
 .cards{display:flex;flex-direction:column;gap:10px;}
 .ucard{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;}
 .ucard.arrived{border-color:rgba(61,220,132,0.4);}
@@ -65,9 +65,7 @@ body{padding-bottom:72px;}
 
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .tbtn{padding:11px 6px;border-radius:var(--radius-sm);text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;cursor:pointer;}
-.tbtn .ti{font-size:14px;}
-.tbtn .tl{font-size:9px;opacity:0.75;}
-.tbtn .tt{font-family:var(--mono);font-size:13px;font-weight:700;}
+.tbtn .ti{font-size:14px;} .tbtn .tl{font-size:9px;opacity:0.75;} .tbtn .tt{font-family:var(--mono);font-size:13px;font-weight:700;}
 .t1{background:var(--blue-dim);color:var(--blue);border:0.5px solid rgba(96,165,250,0.3);}
 .t2{background:var(--green-dim);color:var(--green);border:0.5px solid rgba(61,220,132,0.3);}
 .t3{background:var(--purple-dim);color:var(--purple);border:0.5px solid rgba(167,139,250,0.3);}
@@ -80,20 +78,15 @@ body{padding-bottom:72px;}
 .fee-main{font-size:14px;font-weight:700;font-family:var(--mono);color:var(--accent);}
 .fee-sub{font-size:10px;color:var(--text2);}
 
-/* PANEL */
-.panel{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:12px;}
-.ph{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:0.5px solid var(--border);}
-.pt{font-size:13px;font-weight:600;}
-.pb{padding:14px;}
+.kubun-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--blue-dim);color:var(--blue);}
 
-/* TABLE */
+.panel{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:12px;}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
 table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap;}
 th{text-align:left;padding:8px 10px;font-weight:500;color:var(--text2);border-bottom:0.5px solid var(--border);font-size:10px;text-transform:uppercase;}
 td{padding:10px;border-bottom:0.5px solid var(--border);vertical-align:middle;}
 tr:last-child td{border-bottom:none;}
 
-/* FORM */
 .ff{margin-bottom:12px;}
 .ff label{display:block;font-size:10px;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;}
 .ff input,.ff select,.ff textarea{width:100%;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:14px;padding:11px 12px;outline:none;-webkit-appearance:none;}
@@ -102,7 +95,6 @@ tr:last-child td{border-bottom:none;}
 .gg2{grid-template-columns:1fr 1fr;}
 .gg3{grid-template-columns:1fr 1fr 1fr;}
 
-/* BTN */
 .btn{display:block;width:100%;padding:13px;border-radius:var(--radius-sm);border:none;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;text-align:center;}
 .btn-a{background:var(--accent);color:#fff;}
 .btn-g{background:var(--bg3);color:var(--text2);border:0.5px solid var(--border2);}
@@ -111,20 +103,17 @@ tr:last-child td{border-bottom:none;}
 .btn-b{background:var(--blue-dim);color:var(--blue);border:0.5px solid rgba(96,165,250,0.3);}
 .btn-sm{padding:7px 12px;font-size:12px;width:auto;display:inline-block;}
 
-/* BOTTOM NAV */
 .bnav{position:fixed;bottom:0;left:0;right:0;height:64px;background:rgba(15,15,26,0.96);backdrop-filter:blur(20px);border-top:0.5px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom,0);}
 .ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:transparent;cursor:pointer;color:var(--text3);font-family:var(--font);font-size:10px;padding:8px 4px;}
 .ni.on{color:var(--accent);}
 .ni-icon{font-size:22px;line-height:1;}
 
-/* MODAL */
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;align-items:flex-end;}
 .overlay.open{display:flex;}
 .sheet{background:var(--bg2);border-radius:20px 20px 0 0;padding:16px 16px 40px;width:100%;max-height:88vh;overflow-y:auto;}
 .sheet-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 14px;}
 .sheet-title{font-size:17px;font-weight:700;text-align:center;margin-bottom:16px;}
 
-/* STAMP OPTIONS */
 .sopt{display:flex;align-items:center;gap:12px;padding:15px 14px;border-radius:var(--radius-sm);border:0.5px solid var(--border2);background:var(--bg3);margin-bottom:8px;cursor:pointer;}
 .sopt.rdone{opacity:0.55;}
 .sopt-check{font-size:18px;width:24px;text-align:center;}
@@ -132,31 +121,27 @@ tr:last-child td{border-bottom:none;}
 .sopt-time{font-size:12px;color:var(--accent);font-family:var(--mono);}
 .cancel{width:100%;margin-top:10px;padding:14px;border-radius:var(--radius-sm);border:0.5px solid var(--border2);background:transparent;color:var(--text2);font-family:var(--font);font-size:15px;cursor:pointer;}
 
-/* 区分バッジ */
-.kubun-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--blue-dim);color:var(--blue);}
-
-/* 請求ビュー */
 .bill-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;}
 .bill-name{font-size:15px;font-weight:700;margin-bottom:4px;}
-.bill-meta{font-size:11px;color:var(--text2);margin-bottom:10px;}
+.bill-meta{font-size:11px;color:var(--text2);margin-bottom:10px;line-height:1.6;}
 .bill-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--border);font-size:12px;}
 .bill-row:last-child{border-bottom:none;}
 .bill-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border2);}
 .bill-total-label{font-size:13px;font-weight:700;}
 .bill-total-val{font-size:18px;font-weight:700;font-family:var(--mono);color:var(--accent);}
-.bill-kokho{font-size:11px;color:var(--green);font-family:var(--mono);}
 
 .order-btns{display:flex;gap:4px;}
 .ob{background:var(--bg3);border:0.5px solid var(--border2);border-radius:6px;color:var(--text2);font-size:14px;padding:4px 8px;cursor:pointer;line-height:1;}
-
 .empty{text-align:center;padding:40px 20px;color:var(--text3);font-size:14px;line-height:1.8;}
 .divider{height:0.5px;background:var(--border);margin:12px 0;}
-.section-label{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;margin-top:14px;}
+.section-label{font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;margin-top:14px;font-weight:700;}
+
+.preview-box{background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:14px;font-size:12px;}
+.preview-row{display:flex;justify-content:space-between;margin-bottom:4px;}
+.preview-row:last-child{margin-bottom:0;}
 </style>
 </head>
 <body>
-
-<div class="demo-bar">🌟 HAPPY WORKS 送迎管理システム（デモ）</div>
 
 <!-- 打刻モーダル -->
 <div class="overlay" id="stamp-overlay">
@@ -175,20 +160,25 @@ tr:last-child td{border-bottom:none;}
   <div class="sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title" id="time-sheet-title">時間を編集</div>
-    <div class="ff"><label>📅 日付</label><input type="date" id="te-date"></div>
+    <div class="ff"><label>📅 日付</label><input type="date" id="te-date" onchange="updateTePreview()"></div>
     <div class="gg gg2">
-      <div class="ff"><label>🚐 ピックアップ</label><input type="time" id="te-pk"></div>
-      <div class="ff"><label>🏠 センター到着</label><input type="time" id="te-ar"></div>
-      <div class="ff"><label>🚐 帰宅出発</label><input type="time" id="te-de"></div>
-      <div class="ff"><label>✅ 送迎完了</label><input type="time" id="te-dn"></div>
+      <div class="ff"><label>🚐 ピックアップ</label><input type="time" id="te-pk" onchange="updateTePreview()"></div>
+      <div class="ff"><label>🏠 センター到着</label><input type="time" id="te-ar" onchange="updateTePreview()"></div>
+      <div class="ff"><label>🚐 帰宅出発</label><input type="time" id="te-de" onchange="updateTePreview()"></div>
+      <div class="ff"><label>✅ 送迎完了</label><input type="time" id="te-dn" onchange="updateTePreview()"></div>
     </div>
-    <div id="te-preview" style="background:var(--bg3);border-radius:var(--radius-sm);padding:12px;margin-bottom:14px;font-size:12px;"></div>
+    <div class="section-label">送迎費用（この日のみ変更可）</div>
+    <div class="gg gg2">
+      <div class="ff"><label>迎え送迎費（円）</label><input type="number" id="te-pick-fee" placeholder="500" min="0" onchange="updateTePreview()"></div>
+      <div class="ff"><label>送り送迎費（円）</label><input type="number" id="te-drop-fee" placeholder="500" min="0" onchange="updateTePreview()"></div>
+    </div>
+    <div class="preview-box" id="te-preview"></div>
     <button class="btn btn-a" style="margin-bottom:8px" onclick="saveTimeEdit()">💾 保存</button>
     <button class="cancel" onclick="closeTimeEdit()">キャンセル</button>
   </div>
 </div>
 
-<!-- 利用者追加/編集モーダル -->
+<!-- 利用者モーダル -->
 <div class="overlay" id="user-overlay">
   <div class="sheet">
     <div class="sheet-handle"></div>
@@ -208,19 +198,30 @@ tr:last-child td{border-bottom:none;}
 
     <div class="section-label">受給者情報（請求用）</div>
     <div class="gg gg2">
-      <div class="ff"><label>受給者証番号</label><input type="text" id="u-jukyusha" placeholder="0000000000" maxlength="10"></div>
+      <div class="ff"><label>受給者証番号（10桁）</label><input type="text" id="u-jukyusha" placeholder="0000000000" maxlength="10"></div>
       <div class="ff"><label>利用者負担上限月額（円）</label><input type="number" id="u-limit" placeholder="4600" min="0"></div>
     </div>
-    <div class="ff"><label>保護者氏名（フリガナ）</label><input type="text" id="u-parent" placeholder="ヤマダ ハナコ"></div>
-
-    <div class="section-label">送迎加算（1回あたり）</div>
     <div class="gg gg2">
-      <div class="ff"><label>迎え加算（単位）</label><input type="number" id="u-pick" placeholder="54" min="0"></div>
-      <div class="ff"><label>送り加算（単位）</label><input type="number" id="u-drop" placeholder="54" min="0"></div>
+      <div class="ff"><label>保護者氏名（フリガナ）</label><input type="text" id="u-parent" placeholder="ヤマダ ハナコ"></div>
+      <div class="ff"><label>障害支援区分</label>
+        <select id="u-kubun-type">
+          <option value="general">一般障害児（重心以外）</option>
+          <option value="jushim">重症心身障害児</option>
+        </select>
+      </div>
     </div>
 
-    <div class="section-label">並び順</div>
-    <div class="ff"><label>表示順（小さい数が上）</label><input type="number" id="u-order" value="99" min="0"></div>
+    <div class="section-label">送迎加算（デフォルト値）</div>
+    <div class="gg gg2">
+      <div class="ff"><label>迎え送迎費（円/回）</label><input type="number" id="u-pick" placeholder="500" min="0"></div>
+      <div class="ff"><label>送り送迎費（円/回）</label><input type="number" id="u-drop" placeholder="500" min="0"></div>
+    </div>
+    <div style="font-size:11px;color:var(--text2);margin-bottom:12px;line-height:1.6">
+      ※ 公定価格上の送迎加算は片道54単位（¥540）。個別の実費精算が必要な場合はここで設定してください。日ごとに金額を変えることも可能です。
+    </div>
+
+    <div class="section-label">表示設定</div>
+    <div class="ff"><label>表示順</label><input type="number" id="u-order" value="99" min="0"></div>
 
     <button class="btn btn-a" style="margin-bottom:8px" onclick="saveUser()">💾 保存</button>
     <button class="btn btn-d" id="u-delete-btn" style="margin-bottom:8px;display:none" onclick="deleteUser()">🗑 削除</button>
@@ -228,13 +229,18 @@ tr:last-child td{border-bottom:none;}
   </div>
 </div>
 
-<!-- HEADER -->
-<div class="header">
+<!-- TOP BAR -->
+<div class="top-bar">
   <div class="logo">🌟 HAPPY WORKS</div>
-  <div id="header-right"></div>
+  <div style="display:flex;align-items:center;gap:6px">
+    <span class="cap-label">定員</span>
+    <button class="cap-btn on" id="cap-a" onclick="setCapacity('a')">10人以下</button>
+    <button class="cap-btn" id="cap-b" onclick="setCapacity('b')">11〜20人</button>
+    <button class="cap-btn" id="cap-c" onclick="setCapacity('c')">21人以上</button>
+  </div>
 </div>
 
-<!-- PAGE: 送迎管理 -->
+<!-- PAGE: 送迎 -->
 <div id="page-today" class="page active">
   <div class="filter-row">
     <select id="filter-school" onchange="renderCards()">
@@ -261,7 +267,7 @@ tr:last-child td{border-bottom:none;}
   </div>
   <div class="panel"><div class="tw">
     <table>
-      <thead><tr><th>利用者</th><th>校舎</th><th>迎え</th><th>到着</th><th>出発</th><th>完了</th><th>滞在</th><th>区分</th><th>単位数</th><th>費用</th><th>利用者負担</th><th>国保請求</th></tr></thead>
+      <thead><tr><th>利用者</th><th>校舎</th><th>迎え</th><th>到着</th><th>出発</th><th>完了</th><th>滞在</th><th>区分</th><th>基本単位</th><th>送迎費(円)</th><th>総費用</th><th>利用者負担</th><th>国保請求</th></tr></thead>
       <tbody id="rec-tbody"></tbody>
     </table>
   </div>
@@ -270,19 +276,17 @@ tr:last-child td{border-bottom:none;}
 
 <!-- PAGE: 請求 -->
 <div id="page-bill" class="page">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-    <div class="ptitle" style="margin-bottom:0">🧾 月次請求</div>
-    <div style="display:flex;gap:6px">
-      <input type="month" id="bill-month" onchange="renderBill()" style="background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:12px;padding:7px 10px;outline:none;">
-    </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-top:14px;margin-bottom:14px">
+    <div class="ptitle" style="margin-bottom:0;padding-top:0">🧾 月次請求</div>
+    <input type="month" id="bill-month" onchange="renderBill()" style="background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:12px;padding:7px 10px;outline:none;">
   </div>
   <div class="stats2">
     <div class="sc"><div class="sc-label">総費用合計</div><div class="sc-val" style="color:var(--accent);font-size:16px" id="b-total">¥0</div></div>
-    <div class="sc"><div class="sc-label">国保請求額（9割）</div><div class="sc-val" style="color:var(--green);font-size:16px" id="b-kokho">¥0</div></div>
+    <div class="sc"><div class="sc-label">国保請求（9割）</div><div class="sc-val" style="color:var(--green);font-size:16px" id="b-kokho">¥0</div></div>
     <div class="sc"><div class="sc-label">利用者負担計</div><div class="sc-val" style="color:var(--blue);font-size:16px" id="b-user">¥0</div></div>
     <div class="sc"><div class="sc-label">利用件数</div><div class="sc-val" style="color:var(--text2)" id="b-count">0</div></div>
   </div>
-  <div style="display:flex;gap:8px;margin-bottom:14px">
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
     <button class="btn btn-a btn-sm" onclick="exportBillCSV()">↓ 様式第二用CSV</button>
     <button class="btn btn-b btn-sm" onclick="exportSummaryCSV()">↓ 請求まとめCSV</button>
   </div>
@@ -291,8 +295,8 @@ tr:last-child td{border-bottom:none;}
 
 <!-- PAGE: 利用者 -->
 <div id="page-users" class="page">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-    <div class="ptitle" style="margin-bottom:0">👦 利用者管理</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-top:14px;margin-bottom:14px">
+    <div class="ptitle" style="margin-bottom:0;padding-top:0">👦 利用者管理</div>
     <button class="btn btn-a btn-sm" onclick="openUserModal(null)">＋ 追加</button>
   </div>
   <div id="users-list"></div>
@@ -309,245 +313,217 @@ tr:last-child td{border-bottom:none;}
 
 <script>
 // ============================================================
+// 単位数テーブル（令和8年度）四：一般障害児（重心以外）
+// ============================================================
+var UNITS_TABLE = {
+  a: [ // 定員10人以下
+    {label:'区分１',minMin:30,maxMin:90, units:1247},
+    {label:'区分２',minMin:90,maxMin:180,units:1282},
+    {label:'区分３',minMin:180,maxMin:9999,units:1339}
+  ],
+  b: [ // 定員11〜20人
+    {label:'区分１',minMin:30,maxMin:90, units:1055},
+    {label:'区分２',minMin:90,maxMin:180,units:1078},
+    {label:'区分３',minMin:180,maxMin:9999,units:1116}
+  ],
+  c: [ // 定員21人以上
+    {label:'区分１',minMin:30,maxMin:90, units:960},
+    {label:'区分２',minMin:90,maxMin:180,units:977},
+    {label:'区分３',minMin:180,maxMin:9999,units:1016}
+  ]
+};
+var UNIT_PRICE = 10; // 宮崎市：その他区分
+
+// ============================================================
 // DATA
 // ============================================================
-function load(k){ try{ return JSON.parse(localStorage.getItem('hw5_'+k))||null; }catch(e){ return null; } }
-function save(k,d){ localStorage.setItem('hw5_'+k,JSON.stringify(d)); }
+function load(k){ try{ return JSON.parse(localStorage.getItem('hw6_'+k))||null; }catch(e){ return null; } }
+function save(k,d){ localStorage.setItem('hw6_'+k,JSON.stringify(d)); }
 
-var UNIT_PRICE = 10; // 宮崎市：その他区分 1単位=10円
-var SERVICE_CODE_PREFIX = '63'; // 放課後等デイサービス
+var capacity = load('cap') || 'c'; // デフォルト21人以上
+var sortBySchool = false;
+var curUser = null;
+var editUserId = null;
 
 var users = load('u') || [
-  {id:'U1',name:'山田 太郎',kana:'ヤマダ タロウ',school:'清武校',jukyusha:'0000000001',limit:4600,parent:'ヤマダ ハナコ',pickRide:54,dropRide:54,order:0},
-  {id:'U2',name:'佐藤 花子',kana:'サトウ ハナコ',school:'清武校',jukyusha:'0000000002',limit:4600,parent:'サトウ ジロウ',pickRide:54,dropRide:54,order:1},
-  {id:'U3',name:'田中 健一',kana:'タナカ ケンイチ',school:'宮崎校',jukyusha:'0000000003',limit:0,parent:'タナカ ミツコ',pickRide:54,dropRide:0,order:2},
-  {id:'U4',name:'鈴木 あい',kana:'スズキ アイ',school:'大塚校',jukyusha:'0000000004',limit:4600,parent:'スズキ イチロウ',pickRide:0,dropRide:54,order:3},
-  {id:'U5',name:'高橋 りく',kana:'タカハシ リク',school:'住吉校',jukyusha:'0000000005',limit:37200,parent:'タカハシ サクラ',pickRide:54,dropRide:54,order:4},
+  {id:'U1',name:'山田 太郎',kana:'ヤマダ タロウ',school:'清武校',jukyusha:'0000000001',limit:4600,parent:'ヤマダ ハナコ',kubunType:'general',pickFee:500,dropFee:500,order:0},
+  {id:'U2',name:'佐藤 花子',kana:'サトウ ハナコ',school:'清武校',jukyusha:'0000000002',limit:4600,parent:'サトウ ジロウ',kubunType:'general',pickFee:500,dropFee:500,order:1},
+  {id:'U3',name:'田中 健一',kana:'タナカ ケンイチ',school:'宮崎校',jukyusha:'0000000003',limit:0,parent:'タナカ ミツコ',kubunType:'general',pickFee:500,dropFee:0,order:2},
+  {id:'U4',name:'鈴木 あい',kana:'スズキ アイ',school:'大塚校',jukyusha:'0000000004',limit:4600,parent:'スズキ イチロウ',kubunType:'general',pickFee:0,dropFee:500,order:3},
+  {id:'U5',name:'高橋 りく',kana:'タカハシ リク',school:'住吉校',jukyusha:'0000000005',limit:37200,parent:'タカハシ サクラ',kubunType:'general',pickFee:500,dropFee:500,order:4},
 ];
 var logs = load('l') || [];
-var curUser = null;
-var sortBySchool = false;
 save('u', users);
 
 // ============================================================
 // 料金計算
 // ============================================================
-// 定員21人以上（四の(c)）の単位数
-var KUBUN_TABLE = [
-  {label:'区分１',minMin:30,  maxMin:90,  units:2591, code:'G379'}, // 1h30m以下
-  {label:'区分２',minMin:90,  maxMin:180, units:2627, code:'G380'}, // 3h以下
-  {label:'区分３',minMin:180, maxMin:300, units:2683, code:'G381'}, // 5h以下（休業日のみ）
-];
-
 function getKubun(stayMins) {
+  var table = UNITS_TABLE[capacity];
   if (!stayMins || stayMins < 30) return null;
-  for (var i = 0; i < KUBUN_TABLE.length; i++) {
-    var k = KUBUN_TABLE[i];
-    if (stayMins >= k.minMin && stayMins < k.maxMin) return k;
+  for (var i = 0; i < table.length; i++) {
+    if (stayMins >= table[i].minMin && stayMins < table[i].maxMin) return table[i];
   }
-  // 300分以上は区分3
-  if (stayMins >= 300) return KUBUN_TABLE[2];
-  return null;
+  return table[table.length-1];
 }
 
 function calcLog(log, u) {
-  var result = {
-    stayMins: 0, kubun: null, baseUnits: 0,
-    pickUnits: 0, dropUnits: 0, totalUnits: 0,
-    totalFee: 0, userBurden: 0, kokhoFee: 0
-  };
-  if (!log || !log.ar || !log.de) return result;
-
-  // 滞在時間
-  result.stayMins = Math.round((new Date(log.de) - new Date(log.ar)) / 60000);
-
-  // 区分判定
-  result.kubun = getKubun(result.stayMins);
-  result.baseUnits = result.kubun ? result.kubun.units : 0;
-
-  // 送迎加算
-  result.pickUnits = log.pk ? (u.pickRide || 0) : 0;
-  result.dropUnits = log.dn ? (u.dropRide || 0) : 0;
-
-  // 合計単位
-  result.totalUnits = result.baseUnits + result.pickUnits + result.dropUnits;
-
-  // 料金
-  result.totalFee = result.totalUnits * UNIT_PRICE;
-
-  // 利用者負担（1割、上限あり）
-  var rawBurden = Math.floor(result.totalFee * 0.1);
-  var limit = u.limit || 0;
-  result.userBurden = limit > 0 ? Math.min(rawBurden, limit) : rawBurden;
-
-  // 国保請求額
-  result.kokhoFee = result.totalFee - result.userBurden;
-
-  return result;
+  var r = {stayMins:0,kubun:null,baseUnits:0,baseFee:0,pickFee:0,dropFee:0,transportFee:0,totalFee:0,userBurden:0,kokhoFee:0};
+  if (!log || !log.ar || !log.de) return r;
+  r.stayMins = Math.round((new Date(log.de) - new Date(log.ar)) / 60000);
+  r.kubun = getKubun(r.stayMins);
+  r.baseUnits = r.kubun ? r.kubun.units : 0;
+  r.baseFee = r.baseUnits * UNIT_PRICE;
+  // 送迎費（日ごとの上書きがあれば優先、なければデフォルト）
+  r.pickFee = log.pk ? (log.pickFeeOverride !== undefined ? log.pickFeeOverride : (u.pickFee || 0)) : 0;
+  r.dropFee = log.dn ? (log.dropFeeOverride !== undefined ? log.dropFeeOverride : (u.dropFee || 0)) : 0;
+  r.transportFee = r.pickFee + r.dropFee;
+  r.totalFee = r.baseFee + r.transportFee;
+  var rawBurden = Math.floor(r.baseFee * 0.1); // 公定価格の1割
+  r.userBurden = (u.limit > 0) ? Math.min(rawBurden, u.limit) : rawBurden;
+  r.kokhoFee = r.baseFee - r.userBurden; // 公定価格の9割
+  return r;
 }
 
 // ============================================================
 // HELPERS
 // ============================================================
-function today() { return new Date().toISOString().slice(0, 10); }
-function fT(d) { if (!d) return ''; var x = new Date(d); return String(x.getHours()).padStart(2,'0') + ':' + String(x.getMinutes()).padStart(2,'0'); }
-function fTz(d) { return fT(d) || '--:--'; }
-function fMin(m) { if (!m || m <= 0) return '-'; var h = Math.floor(m / 60), n = Math.round(m % 60); return h ? h + 'h' + n + 'm' : n + 'm'; }
-function fYen(n) { return '¥' + Number(n).toLocaleString(); }
-function getLog(uid, date) { var d = date || today(); return logs.find(function(l) { return l.uid === uid && l.date === d; }) || null; }
-function getUser(uid) { return users.find(function(u) { return u.id === uid; }) || null; }
-
+function today() { return new Date().toISOString().slice(0,10); }
+function fT(d) { if (!d) return ''; var x=new Date(d); return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'); }
+function fTz(d) { return fT(d)||'--:--'; }
+function fMin(m) { if (!m||m<=0) return '-'; var h=Math.floor(m/60),n=Math.round(m%60); return h?h+'h'+n+'m':n+'m'; }
+function fYen(n) { return '¥'+Number(n||0).toLocaleString(); }
+function getLog(uid,date) { var d=date||today(); return logs.find(function(l){return l.uid===uid&&l.date===d;})||null; }
+function getUser(uid) { return users.find(function(u){return u.id===uid;})||null; }
 function status(log) {
   if (!log) return 'w';
   if (log.dn) return 'n'; if (log.de) return 'd'; if (log.ar) return 'a'; if (log.pk) return 'p'; return 'w';
 }
 function badge(s) {
-  var m = {w:['bw','待ち'],p:['bp','送迎中'],a:['ba','在室'],d:['bd','帰宅中'],n:['bn','完了']};
-  var cl = m[s] || ['',''];
-  return '<span class="badge ' + cl[0] + '">' + cl[1] + '</span>';
+  var m={w:['bw','待ち'],p:['bp','送迎中'],a:['ba','在室'],d:['bd','帰宅中'],n:['bn','完了']};
+  var cl=m[s]||['',''];
+  return '<span class="badge '+cl[0]+'">'+cl[1]+'</span>';
+}
+function getSortedUsers(school) {
+  var fil = school ? users.filter(function(u){return u.school===school;}) : users.slice();
+  fil.sort(function(a,b){ return sortBySchool ? a.school.localeCompare(b.school,'ja')||a.order-b.order : a.order-b.order; });
+  return fil;
 }
 
-function getSortedUsers(school) {
-  var fil = school ? users.filter(function(u) { return u.school === school; }) : users.slice();
-  if (sortBySchool) {
-    fil.sort(function(a, b) { return a.school.localeCompare(b.school, 'ja') || a.order - b.order; });
-  } else {
-    fil.sort(function(a, b) { return a.order - b.order; });
-  }
-  return fil;
+// ============================================================
+// CAPACITY
+// ============================================================
+function setCapacity(c) {
+  capacity = c;
+  save('cap', c);
+  ['a','b','c'].forEach(function(x) { document.getElementById('cap-'+x).classList.toggle('on', x===c); });
+  renderCards();
 }
 
 // ============================================================
 // NAVIGATION
 // ============================================================
 function showPage(id) {
-  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
-  document.querySelectorAll('.ni').forEach(function(b) { b.classList.remove('on'); });
-  document.getElementById('page-' + id).classList.add('active');
-  document.getElementById('nav-' + id).classList.add('on');
-  if (id === 'today') renderCards();
-  if (id === 'records') { if (!document.getElementById('rec-date').value) document.getElementById('rec-date').value = today(); renderRecs(); }
-  if (id === 'bill') renderBill();
-  if (id === 'users') renderUsers();
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.ni').forEach(function(b){b.classList.remove('on');});
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('on');
+  if (id==='today') renderCards();
+  if (id==='records') { if (!document.getElementById('rec-date').value) document.getElementById('rec-date').value=today(); renderRecs(); }
+  if (id==='bill') renderBill();
+  if (id==='users') renderUsers();
 }
 
-function toggleSort() {
-  sortBySchool = !sortBySchool;
-  document.getElementById('sort-btn').classList.toggle('on', sortBySchool);
-  renderCards();
-}
+function toggleSort() { sortBySchool=!sortBySchool; document.getElementById('sort-btn').classList.toggle('on',sortBySchool); renderCards(); }
 
 // ============================================================
-// TODAY CARDS
+// CARDS
 // ============================================================
 function renderCards() {
   var sch = document.getElementById('filter-school').value;
   var fil = getSortedUsers(sch);
-  var w = 0, a = 0, dn = 0;
-  users.forEach(function(u) {
-    var s = status(getLog(u.id));
-    if (s === 'w') w++; else if (s === 'a') a++; else if (s === 'n') dn++;
-  });
+  var w=0,a=0,dn=0;
+  users.forEach(function(u){ var s=status(getLog(u.id)); if(s==='w')w++; else if(s==='a')a++; else if(s==='n')dn++; });
   document.getElementById('s-total').textContent = users.length;
   document.getElementById('s-wait').textContent = w;
   document.getElementById('s-in').textContent = a;
   document.getElementById('s-done').textContent = dn;
-
   var el = document.getElementById('cards');
-  if (!fil.length) { el.innerHTML = '<div class="empty">利用者が登録されていません<br><small>「利用者」タブから追加</small></div>'; return; }
-
+  if (!fil.length) { el.innerHTML='<div class="empty">利用者が登録されていません</div>'; return; }
   el.innerHTML = fil.map(function(u) {
-    var log = getLog(u.id);
-    var s = status(log);
-    var calc = calcLog(log, u);
-    var pt = fTz(log && log.pk), at = fTz(log && log.ar), dt = fTz(log && log.de), nt = fTz(log && log.dn);
-
-    // リアルタイム滞在時間
-    var dispMins = calc.stayMins;
-    if (log && log.ar && !log.de) dispMins = Math.round((Date.now() - new Date(log.ar)) / 60000);
-
-    var realIdx = users.indexOf(u);
+    var log=getLog(u.id), s=status(log), calc=calcLog(log,u);
+    var pt=fTz(log&&log.pk), at=fTz(log&&log.ar), dt=fTz(log&&log.de), nt=fTz(log&&log.dn);
+    var dispMins=calc.stayMins;
+    if (log&&log.ar&&!log.de) dispMins=Math.round((Date.now()-new Date(log.ar))/60000);
+    var realIdx=users.indexOf(u);
     var orderBtns = !sortBySchool ?
-      '<div class="order-btns" onclick="event.stopPropagation()">' +
-        (realIdx > 0 ? '<button class="ob" onclick="moveUser(' + realIdx + ',-1)">↑</button>' : '') +
-        (realIdx < users.length - 1 ? '<button class="ob" onclick="moveUser(' + realIdx + ',1)">↓</button>' : '') +
+      '<div class="order-btns" onclick="event.stopPropagation()">'+
+        (realIdx>0?'<button class="ob" onclick="moveUser('+realIdx+',-1)">↑</button>':'')+
+        (realIdx<users.length-1?'<button class="ob" onclick="moveUser('+realIdx+',1)">↓</button>':'')+
       '</div>' : '';
-
+    var kubunDisp = calc.kubun ? '<span class="kubun-badge">'+calc.kubun.label+'</span>' : '';
     var feeDisp = '';
-    if (calc.totalFee > 0) {
-      feeDisp = '<div class="fee-info">' +
-        '<div class="fee-main">' + fYen(calc.totalFee) + '</div>' +
-        '<div class="fee-sub">国保: ' + fYen(calc.kokhoFee) + '</div>' +
+    if (calc.totalFee>0) {
+      feeDisp = '<div class="fee-info">'+
+        '<div class="fee-main">'+fYen(calc.totalFee)+'</div>'+
+        '<div class="fee-sub">国保:'+fYen(calc.kokhoFee)+' 送迎:'+fYen(calc.transportFee)+'</div>'+
       '</div>';
     }
-
-    var kubunDisp = calc.kubun ? '<span class="kubun-badge">' + calc.kubun.label + '</span>' : '';
-
-    return '<div class="ucard ' + (s === 'a' ? 'arrived' : s === 'n' ? 'done' : '') + '" onclick="openSheet(\'' + u.id + '\')">' +
-      '<div class="ucard-top">' +
-        '<div>' +
-          '<div class="ucard-name">👦 ' + u.name + '</div>' +
-          '<div class="ucard-sub">' + u.school + ' / 受: ' + (u.jukyusha || '未設定') + '</div>' +
-        '</div>' +
-        '<div style="display:flex;align-items:center;gap:6px">' + orderBtns + badge(s) + '</div>' +
-      '</div>' +
-      '<div class="tgrid">' +
-        '<div class="tbtn t1' + (log && log.pk ? ' rec' : '') + '"><span class="ti">🚐</span><span class="tl">ピックアップ</span><span class="tt">' + pt + '</span></div>' +
-        '<div class="tbtn t2' + (log && log.ar ? ' rec' : '') + '"><span class="ti">🏠</span><span class="tl">センター到着</span><span class="tt">' + at + '</span></div>' +
-        '<div class="tbtn t3' + (log && log.de ? ' rec' : '') + '"><span class="ti">🚐</span><span class="tl">帰宅出発</span><span class="tt">' + dt + '</span></div>' +
-        '<div class="tbtn t4' + (log && log.dn ? ' rec' : '') + '"><span class="ti">✅</span><span class="tl">送迎完了</span><span class="tt">' + nt + '</span></div>' +
-      '</div>' +
-      '<div class="ucard-foot">' +
-        '<div class="stay-info">' + (dispMins > 0 ? '滞在: ' + fMin(dispMins) : s === 'n' ? '完了' : 'タップして打刻') + ' ' + kubunDisp + '</div>' +
-        feeDisp +
-      '</div>' +
+    return '<div class="ucard'+(s==='a'?' arrived':s==='n'?' done':'')+'" onclick="openSheet(\''+u.id+'\')">'+
+      '<div class="ucard-top">'+
+        '<div><div class="ucard-name">👦 '+u.name+'</div><div class="ucard-sub">'+u.school+' / 受:'+((u.jukyusha||'未設定').slice(-4))+'</div></div>'+
+        '<div style="display:flex;align-items:center;gap:6px">'+orderBtns+badge(s)+'</div>'+
+      '</div>'+
+      '<div class="tgrid">'+
+        '<div class="tbtn t1'+(log&&log.pk?' rec':'')+'"><span class="ti">🚐</span><span class="tl">ピックアップ</span><span class="tt">'+pt+'</span></div>'+
+        '<div class="tbtn t2'+(log&&log.ar?' rec':'')+'"><span class="ti">🏠</span><span class="tl">センター到着</span><span class="tt">'+at+'</span></div>'+
+        '<div class="tbtn t3'+(log&&log.de?' rec':'')+'"><span class="ti">🚐</span><span class="tl">帰宅出発</span><span class="tt">'+dt+'</span></div>'+
+        '<div class="tbtn t4'+(log&&log.dn?' rec':'')+'"><span class="ti">✅</span><span class="tl">送迎完了</span><span class="tt">'+nt+'</span></div>'+
+      '</div>'+
+      '<div class="ucard-foot">'+
+        '<div class="stay-info">'+(dispMins>0?'滞在:'+fMin(dispMins):s==='n'?'完了':'タップして打刻')+' '+kubunDisp+'</div>'+
+        feeDisp+
+      '</div>'+
     '</div>';
   }).join('');
 }
 
-function moveUser(idx, dir) {
-  var swapIdx = idx + dir;
-  if (swapIdx < 0 || swapIdx >= users.length) return;
-  var tmp = users[idx].order; users[idx].order = users[swapIdx].order; users[swapIdx].order = tmp;
-  users.sort(function(a, b) { return a.order - b.order; });
-  save('u', users); renderCards();
+function moveUser(idx,dir) {
+  var si=idx+dir; if(si<0||si>=users.length)return;
+  var t=users[idx].order; users[idx].order=users[si].order; users[si].order=t;
+  users.sort(function(a,b){return a.order-b.order;}); save('u',users); renderCards();
 }
 
 // ============================================================
-// STAMP SHEET
+// STAMP
 // ============================================================
 function openSheet(uid) {
-  curUser = uid;
-  var u = getUser(uid);
-  var log = getLog(uid);
-  document.getElementById('sheet-name').textContent = '👦 ' + u.name;
-  var opts = [
-    {f:'pk', icon:'🚐', label:'ピックアップ', t: log && log.pk ? fT(log.pk) : ''},
-    {f:'ar', icon:'🏠', label:'センター到着', t: log && log.ar ? fT(log.ar) : ''},
-    {f:'de', icon:'🚐', label:'帰宅出発', t: log && log.de ? fT(log.de) : ''},
-    {f:'dn', icon:'✅', label:'送迎完了', t: log && log.dn ? fT(log.dn) : ''},
+  curUser=uid;
+  var u=getUser(uid), log=getLog(uid);
+  document.getElementById('sheet-name').textContent='👦 '+u.name;
+  var opts=[
+    {f:'pk',icon:'🚐',label:'ピックアップ',t:log&&log.pk?fT(log.pk):''},
+    {f:'ar',icon:'🏠',label:'センター到着',t:log&&log.ar?fT(log.ar):''},
+    {f:'de',icon:'🚐',label:'帰宅出発',t:log&&log.de?fT(log.de):''},
+    {f:'dn',icon:'✅',label:'送迎完了',t:log&&log.dn?fT(log.dn):''},
   ];
-  document.getElementById('sheet-opts').innerHTML = opts.map(function(o) {
-    return '<div class="sopt' + (o.t ? ' rdone' : '') + '" onclick="doStamp(\'' + o.f + '\')">' +
-      '<span class="sopt-check">' + (o.t ? '✓' : '○') + '</span>' +
-      '<span class="sopt-label">' + o.icon + ' ' + o.label + '</span>' +
-      '<span class="sopt-time">' + (o.t || 'タップで記録') + '</span>' +
+  document.getElementById('sheet-opts').innerHTML=opts.map(function(o){
+    return '<div class="sopt'+(o.t?' rdone':'')+'" onclick="doStamp(\''+o.f+'\')">'+
+      '<span class="sopt-check">'+(o.t?'✓':'○')+'</span>'+
+      '<span class="sopt-label">'+o.icon+' '+o.label+'</span>'+
+      '<span class="sopt-time">'+(o.t||'タップで記録')+'</span>'+
     '</div>';
   }).join('');
   document.getElementById('stamp-overlay').classList.add('open');
 }
-
 function closeSheet() { document.getElementById('stamp-overlay').classList.remove('open'); }
 
 function doStamp(field) {
-  var u = getUser(curUser);
-  var now = new Date().toISOString();
-  var log = getLog(curUser);
-  if (!log) { log = {id:'L'+Date.now(), uid:u.id, date:today(), pk:null, ar:null, de:null, dn:null}; logs.push(log); }
-  log[field] = now;
-  save('l', logs);
-  closeSheet();
-  renderCards();
+  var u=getUser(curUser), now=new Date().toISOString();
+  var log=getLog(curUser);
+  if (!log) { log={id:'L'+Date.now(),uid:u.id,date:today(),pk:null,ar:null,de:null,dn:null}; logs.push(log); }
+  log[field]=now;
+  save('l',logs); closeSheet(); renderCards();
   if (navigator.vibrate) navigator.vibrate(60);
 }
 
@@ -556,57 +532,68 @@ function doStamp(field) {
 // ============================================================
 function openTimeEdit() {
   document.getElementById('stamp-overlay').classList.remove('open');
-  var u = getUser(curUser);
-  var log = getLog(curUser);
-  document.getElementById('time-sheet-title').textContent = '⏱ ' + u.name + ' の時間修正';
-  document.getElementById('te-date').value = log ? log.date : today();
-  document.getElementById('te-pk').value = log && log.pk ? fT(log.pk) : '';
-  document.getElementById('te-ar').value = log && log.ar ? fT(log.ar) : '';
-  document.getElementById('te-de').value = log && log.de ? fT(log.de) : '';
-  document.getElementById('te-dn').value = log && log.dn ? fT(log.dn) : '';
+  var u=getUser(curUser), log=getLog(curUser);
+  document.getElementById('time-sheet-title').textContent='⏱ '+u.name+' の時間修正';
+  document.getElementById('te-date').value=log?log.date:today();
+  document.getElementById('te-pk').value=log&&log.pk?fT(log.pk):'';
+  document.getElementById('te-ar').value=log&&log.ar?fT(log.ar):'';
+  document.getElementById('te-de').value=log&&log.de?fT(log.de):'';
+  document.getElementById('te-dn').value=log&&log.dn?fT(log.dn):'';
+  document.getElementById('te-pick-fee').value=log&&log.pickFeeOverride!==undefined?log.pickFeeOverride:u.pickFee||500;
+  document.getElementById('te-drop-fee').value=log&&log.dropFeeOverride!==undefined?log.dropFeeOverride:u.dropFee||500;
   updateTePreview();
   document.getElementById('time-overlay').classList.add('open');
 }
-
-function updateTePreview() {
-  var ar = document.getElementById('te-ar').value;
-  var de = document.getElementById('te-de').value;
-  var pk = document.getElementById('te-pk').value;
-  var dn = document.getElementById('te-dn').value;
-  var prev = document.getElementById('te-preview');
-  if (!ar || !de) { prev.innerHTML = '<span style="color:var(--text3)">到着・出発時刻を入力すると料金が計算されます</span>'; return; }
-  var stayMins = Math.round((new Date('2000-01-01T'+de+':00') - new Date('2000-01-01T'+ar+':00')) / 60000);
-  var u = getUser(curUser);
-  var fakeLog = {pk: pk?'2000-01-01T'+pk+':00':null, ar:'2000-01-01T'+ar+':00', de:'2000-01-01T'+de+':00', dn: dn?'2000-01-01T'+dn+':00':null};
-  var calc = calcLog(fakeLog, u);
-  prev.innerHTML =
-    '<div style="color:var(--text2);font-size:11px;margin-bottom:6px">📊 計算プレビュー</div>' +
-    '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>滞在時間</span><span style="font-family:var(--mono)">' + fMin(calc.stayMins) + '</span></div>' +
-    (calc.kubun ? '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>区分</span><span style="color:var(--blue)">' + calc.kubun.label + ' (' + calc.baseUnits + '単位)</span></div>' : '<div style="color:var(--red)">30分未満は算定対象外</div>') +
-    '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>送迎加算</span><span style="font-family:var(--mono)">' + (calc.pickUnits + calc.dropUnits) + '単位</span></div>' +
-    '<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-weight:700"><span>総費用</span><span style="color:var(--accent)">' + fYen(calc.totalFee) + '</span></div>' +
-    '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--green)"><span>国保請求額（9割）</span><span>' + fYen(calc.kokhoFee) + '</span></div>';
-}
-
 function closeTimeEdit() { document.getElementById('time-overlay').classList.remove('open'); }
 
+function updateTePreview() {
+  var ar=document.getElementById('te-ar').value;
+  var de=document.getElementById('te-de').value;
+  var pk=document.getElementById('te-pk').value;
+  var dn=document.getElementById('te-dn').value;
+  var pickFee=parseInt(document.getElementById('te-pick-fee').value)||0;
+  var dropFee=parseInt(document.getElementById('te-drop-fee').value)||0;
+  var prev=document.getElementById('te-preview');
+  if (!ar||!de) { prev.innerHTML='<span style="color:var(--text3)">到着・出発時刻を入力すると計算されます</span>'; return; }
+  var stayMins=Math.round((new Date('2000-01-01T'+de+':00')-new Date('2000-01-01T'+ar+':00'))/60000);
+  var kubun=getKubun(stayMins);
+  var baseUnits=kubun?kubun.units:0;
+  var baseFee=baseUnits*UNIT_PRICE;
+  var transport=(pk?pickFee:0)+(dn?dropFee:0);
+  var total=baseFee+transport;
+  var u=getUser(curUser)||{limit:4600};
+  var rawBurden=Math.floor(baseFee*0.1);
+  var userBurden=u.limit>0?Math.min(rawBurden,u.limit):rawBurden;
+  var kokho=baseFee-userBurden;
+  prev.innerHTML=
+    '<div style="color:var(--accent);font-size:11px;margin-bottom:8px;font-weight:700">📊 計算プレビュー（定員'+{a:'10人以下',b:'11〜20人',c:'21人以上'}[capacity]+'）</div>'+
+    '<div class="preview-row"><span>滞在時間</span><span style="font-family:var(--mono)">'+fMin(stayMins)+'</span></div>'+
+    (kubun?'<div class="preview-row"><span>区分</span><span style="color:var(--blue)">'+kubun.label+' ('+baseUnits+'単位 × ¥'+UNIT_PRICE+')</span></div>':'<div style="color:var(--red);font-size:11px">30分未満は算定対象外</div>')+
+    '<div class="preview-row"><span>基本料金</span><span style="font-family:var(--mono)">'+fYen(baseFee)+'</span></div>'+
+    '<div class="preview-row"><span>送迎費</span><span style="font-family:var(--mono)">'+fYen(transport)+'</span></div>'+
+    '<div class="preview-row" style="font-weight:700;border-top:0.5px solid var(--border);padding-top:6px;margin-top:4px"><span>合計</span><span style="color:var(--accent)">'+fYen(total)+'</span></div>'+
+    '<div class="preview-row"><span>国保請求（9割）</span><span style="color:var(--green)">'+fYen(kokho)+'</span></div>'+
+    '<div class="preview-row"><span>利用者負担（1割・上限適用）</span><span style="color:var(--blue)">'+fYen(userBurden)+'</span></div>';
+}
+
 function saveTimeEdit() {
-  var u = getUser(curUser);
-  var date = document.getElementById('te-date').value || today();
-  var pk = document.getElementById('te-pk').value;
-  var ar = document.getElementById('te-ar').value;
-  var de = document.getElementById('te-de').value;
-  var dn = document.getElementById('te-dn').value;
-  var log = getLog(curUser, date);
-  if (!log) { log = {id:'L'+Date.now(), uid:u.id, date:date, pk:null, ar:null, de:null, dn:null}; logs.push(log); }
-  log.date = date;
-  log.pk = pk ? new Date(date + 'T' + pk + ':00').toISOString() : null;
-  log.ar = ar ? new Date(date + 'T' + ar + ':00').toISOString() : null;
-  log.de = de ? new Date(date + 'T' + de + ':00').toISOString() : null;
-  log.dn = dn ? new Date(date + 'T' + dn + ':00').toISOString() : null;
-  save('l', logs);
-  closeTimeEdit();
-  renderCards();
+  var u=getUser(curUser), date=document.getElementById('te-date').value||today();
+  var pk=document.getElementById('te-pk').value;
+  var ar=document.getElementById('te-ar').value;
+  var de=document.getElementById('te-de').value;
+  var dn=document.getElementById('te-dn').value;
+  var pickFeeOvr=parseInt(document.getElementById('te-pick-fee').value);
+  var dropFeeOvr=parseInt(document.getElementById('te-drop-fee').value);
+  var log=getLog(curUser,date);
+  if (!log) { log={id:'L'+Date.now(),uid:u.id,date:date,pk:null,ar:null,de:null,dn:null}; logs.push(log); }
+  log.date=date;
+  log.pk=pk?new Date(date+'T'+pk+':00').toISOString():null;
+  log.ar=ar?new Date(date+'T'+ar+':00').toISOString():null;
+  log.de=de?new Date(date+'T'+de+':00').toISOString():null;
+  log.dn=dn?new Date(date+'T'+dn+':00').toISOString():null;
+  log.pickFeeOverride=isNaN(pickFeeOvr)?undefined:pickFeeOvr;
+  log.dropFeeOverride=isNaN(dropFeeOvr)?undefined:dropFeeOvr;
+  save('l',logs); closeTimeEdit(); renderCards();
   alert('保存しました！');
 }
 
@@ -614,324 +601,282 @@ function saveTimeEdit() {
 // RECORDS
 // ============================================================
 function renderRecs() {
-  var date = document.getElementById('rec-date').value || today();
-  var fil = logs.filter(function(l) { return l.date === date; });
-  var tbody = document.getElementById('rec-tbody');
-  var empty = document.getElementById('rec-empty');
-  if (!fil.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
-  empty.style.display = 'none';
-  tbody.innerHTML = fil.map(function(r) {
-    var u = getUser(r.uid) || {};
-    var calc = calcLog(r, u);
-    return '<tr>' +
-      '<td><b>' + (u.name || r.uid) + '</b></td>' +
-      '<td style="color:var(--text2)">' + (u.school || '') + '</td>' +
-      '<td style="font-family:var(--mono)">' + fTz(r.pk) + '</td>' +
-      '<td style="font-family:var(--mono);color:var(--green)">' + fTz(r.ar) + '</td>' +
-      '<td style="font-family:var(--mono);color:var(--purple)">' + fTz(r.de) + '</td>' +
-      '<td style="font-family:var(--mono)">' + fTz(r.dn) + '</td>' +
-      '<td style="font-family:var(--mono)">' + fMin(calc.stayMins) + '</td>' +
-      '<td>' + (calc.kubun ? '<span class="kubun-badge">' + calc.kubun.label + '</span>' : '-') + '</td>' +
-      '<td style="font-family:var(--mono)">' + (calc.totalUnits || '-') + '</td>' +
-      '<td style="font-family:var(--mono);color:var(--accent)">' + (calc.totalFee ? fYen(calc.totalFee) : '-') + '</td>' +
-      '<td style="font-family:var(--mono);color:var(--blue)">' + (calc.userBurden !== undefined && calc.totalFee ? fYen(calc.userBurden) : '-') + '</td>' +
-      '<td style="font-family:var(--mono);color:var(--green)">' + (calc.kokhoFee ? fYen(calc.kokhoFee) : '-') + '</td>' +
+  var date=document.getElementById('rec-date').value||today();
+  var fil=logs.filter(function(l){return l.date===date;});
+  var tbody=document.getElementById('rec-tbody');
+  var empty=document.getElementById('rec-empty');
+  if (!fil.length) { tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  tbody.innerHTML=fil.map(function(r){
+    var u=getUser(r.uid)||{};
+    var calc=calcLog(r,u);
+    return '<tr>'+
+      '<td><b>'+(u.name||r.uid)+'</b></td>'+
+      '<td style="color:var(--text2)">'+(u.school||'')+'</td>'+
+      '<td style="font-family:var(--mono)">'+fTz(r.pk)+'</td>'+
+      '<td style="font-family:var(--mono);color:var(--green)">'+fTz(r.ar)+'</td>'+
+      '<td style="font-family:var(--mono);color:var(--purple)">'+fTz(r.de)+'</td>'+
+      '<td style="font-family:var(--mono)">'+fTz(r.dn)+'</td>'+
+      '<td style="font-family:var(--mono)">'+fMin(calc.stayMins)+'</td>'+
+      '<td>'+(calc.kubun?'<span class="kubun-badge">'+calc.kubun.label+'</span>':'-')+'</td>'+
+      '<td style="font-family:var(--mono)">'+(calc.baseUnits||'-')+'</td>'+
+      '<td style="font-family:var(--mono)">'+fYen(calc.transportFee)+'</td>'+
+      '<td style="font-family:var(--mono);color:var(--accent)">'+(calc.totalFee?fYen(calc.totalFee):'-')+'</td>'+
+      '<td style="font-family:var(--mono);color:var(--blue)">'+(calc.totalFee?fYen(calc.userBurden):'-')+'</td>'+
+      '<td style="font-family:var(--mono);color:var(--green)">'+(calc.kokhoFee?fYen(calc.kokhoFee):'-')+'</td>'+
     '</tr>';
   }).join('');
-  window._recLogs = fil;
+  window._recLogs=fil;
 }
 
 function doCSV() {
-  var fil = window._recLogs || logs.filter(function(l) { return l.date === (document.getElementById('rec-date').value || today()); });
+  var fil=window._recLogs||[];
   if (!fil.length) { alert('データがありません'); return; }
-  var h = '日付,利用者名,受給者証番号,校舎,ピックアップ,センター到着,帰宅出発,送迎完了,滞在(分),区分,基本単位,送迎加算単位,合計単位,総費用,利用者負担,国保請求額';
-  var rows = fil.map(function(r) {
-    var u = getUser(r.uid) || {};
-    var calc = calcLog(r, u);
-    return r.date + ',' + (u.name||'') + ',' + (u.jukyusha||'') + ',' + (u.school||'') + ',' +
-      fTz(r.pk) + ',' + fTz(r.ar) + ',' + fTz(r.de) + ',' + fTz(r.dn) + ',' +
-      (calc.stayMins||0) + ',' + (calc.kubun?calc.kubun.label:'') + ',' +
-      (calc.baseUnits||0) + ',' + (calc.pickUnits+calc.dropUnits||0) + ',' +
-      (calc.totalUnits||0) + ',' + (calc.totalFee||0) + ',' + (calc.userBurden||0) + ',' + (calc.kokhoFee||0);
+  var h='日付,利用者名,受給者証番号,校舎,ピックアップ,センター到着,帰宅出発,送迎完了,滞在(分),区分,基本単位,基本料金,送迎費,合計,利用者負担,国保請求';
+  var rows=fil.map(function(r){
+    var u=getUser(r.uid)||{};
+    var c=calcLog(r,u);
+    return r.date+','+(u.name||'')+','+(u.jukyusha||'')+','+(u.school||'')+','+
+      fTz(r.pk)+','+fTz(r.ar)+','+fTz(r.de)+','+fTz(r.dn)+','+
+      (c.stayMins||0)+','+(c.kubun?c.kubun.label:'')+','+(c.baseUnits||0)+','+
+      (c.baseFee||0)+','+(c.transportFee||0)+','+(c.totalFee||0)+','+(c.userBurden||0)+','+(c.kokhoFee||0);
   });
-  dlCSV('\uFEFF' + [h].concat(rows).join('\n'), 'HAPPYWORKS_記録_' + (document.getElementById('rec-date').value||today()) + '.csv');
+  dlCSV('\uFEFF'+[h].concat(rows).join('\n'),'HAPPYWORKS_記録_'+(document.getElementById('rec-date').value||today())+'.csv');
 }
 
-function dlCSV(csv, filename) {
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
-  a.download = filename; a.click();
-}
+function dlCSV(csv,fn) { var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download=fn; a.click(); }
 
 // ============================================================
 // BILLING
 // ============================================================
 function renderBill() {
-  var month = document.getElementById('bill-month').value;
+  var month=document.getElementById('bill-month').value;
   if (!month) return;
-  var fil = logs.filter(function(l) { return l.date.indexOf(month) === 0; });
-
-  var totFee = 0, totKokho = 0, totUser = 0;
-
-  // ユーザーごとに集計
-  var byUser = {};
-  fil.forEach(function(l) {
-    var u = getUser(l.uid);
-    if (!u) return;
-    var calc = calcLog(l, u);
-    if (!byUser[l.uid]) byUser[l.uid] = {u:u, days:[], totFee:0, totKokho:0, totUser:0, totUnits:0};
-    byUser[l.uid].days.push({log:l, calc:calc});
-    byUser[l.uid].totFee += calc.totalFee;
-    byUser[l.uid].totUnits += calc.totalUnits;
-    // 上限月額適用（月単位で集計）
-    totFee += calc.totalFee;
+  var fil=logs.filter(function(l){return l.date.indexOf(month)===0;});
+  var byUser={};
+  fil.forEach(function(l){
+    var u=getUser(l.uid); if (!u) return;
+    var calc=calcLog(l,u);
+    if (!byUser[l.uid]) byUser[l.uid]={u:u,days:[],totBaseFee:0,totTransport:0,totFee:0};
+    byUser[l.uid].days.push({log:l,calc:calc});
+    byUser[l.uid].totBaseFee+=calc.baseFee;
+    byUser[l.uid].totTransport+=calc.transportFee;
+    byUser[l.uid].totFee+=calc.totalFee;
   });
-
-  // 利用者ごとに上限適用
-  Object.keys(byUser).forEach(function(uid) {
-    var d = byUser[uid];
-    var u = d.u;
-    var rawUser = Math.floor(d.totFee * 0.1);
-    var limitedUser = u.limit > 0 ? Math.min(rawUser, u.limit) : rawUser;
-    d.totUser = limitedUser;
-    d.totKokho = d.totFee - limitedUser;
-    totKokho += d.totKokho;
-    totUser += d.totUser;
+  // 月単位で上限適用
+  var totFee=0,totKokho=0,totUser=0;
+  Object.keys(byUser).forEach(function(uid){
+    var d=byUser[uid],u=d.u;
+    var rawUser=Math.floor(d.totBaseFee*0.1);
+    d.totUser=u.limit>0?Math.min(rawUser,u.limit):rawUser;
+    d.totKokho=d.totBaseFee-d.totUser;
+    totFee+=d.totFee; totKokho+=d.totKokho; totUser+=d.totUser;
   });
-
-  document.getElementById('b-total').textContent = fYen(totFee);
-  document.getElementById('b-kokho').textContent = fYen(totKokho);
-  document.getElementById('b-user').textContent = fYen(totUser);
-  document.getElementById('b-count').textContent = fil.length + '件';
-
-  var el = document.getElementById('bill-cards');
-  if (!Object.keys(byUser).length) { el.innerHTML = '<div class="empty">この月の記録はありません</div>'; return; }
-
-  el.innerHTML = Object.values(byUser).map(function(d) {
-    var u = d.u;
-    var dayRows = d.days.map(function(day) {
-      var calc = day.calc;
-      return '<div class="bill-row">' +
-        '<span>' + day.log.date + ' ' + (calc.kubun ? calc.kubun.label : '-') + '</span>' +
-        '<span style="font-family:var(--mono)">' + (calc.totalUnits||0) + '単位 / ' + fYen(calc.totalFee) + '</span>' +
+  document.getElementById('b-total').textContent=fYen(totFee);
+  document.getElementById('b-kokho').textContent=fYen(totKokho);
+  document.getElementById('b-user').textContent=fYen(totUser);
+  document.getElementById('b-count').textContent=fil.length+'件';
+  var el=document.getElementById('bill-cards');
+  if (!Object.keys(byUser).length) { el.innerHTML='<div class="empty">この月の記録はありません</div>'; return; }
+  var capLabel={a:'10人以下',b:'11〜20人',c:'21人以上'}[capacity];
+  el.innerHTML=Object.values(byUser).map(function(d){
+    var u=d.u;
+    var dayRows=d.days.map(function(day){
+      var c=day.calc;
+      return '<div class="bill-row">'+
+        '<span>'+day.log.date+'　'+(c.kubun?c.kubun.label:'-')+'　'+c.baseUnits+'単位</span>'+
+        '<span style="font-family:var(--mono)">基本'+fYen(c.baseFee)+(c.transportFee?' 送迎'+fYen(c.transportFee):'')+'　計'+fYen(c.totalFee)+'</span>'+
       '</div>';
     }).join('');
-
-    return '<div class="bill-card">' +
-      '<div class="bill-name">👦 ' + u.name + '</div>' +
-      '<div class="bill-meta">受給者証: ' + (u.jukyusha||'未設定') + ' / 保護者: ' + (u.parent||'-') + ' / 上限: ' + fYen(u.limit||0) + '</div>' +
-      dayRows +
-      '<div class="bill-total">' +
-        '<div>' +
-          '<div class="bill-total-label">総費用合計</div>' +
-          '<div class="bill-kokho">国保請求: ' + fYen(d.totKokho) + ' / 利用者負担: ' + fYen(d.totUser) + '</div>' +
-        '</div>' +
-        '<div class="bill-total-val">' + fYen(d.totFee) + '</div>' +
-      '</div>' +
+    return '<div class="bill-card">'+
+      '<div class="bill-name">👦 '+u.name+'</div>'+
+      '<div class="bill-meta">'+
+        '受給者証: '+(u.jukyusha||'未設定')+' ／ 保護者: '+(u.parent||'-')+'<br>'+
+        '上限月額: '+fYen(u.limit||0)+' ／ 定員区分: '+capLabel+
+      '</div>'+
+      dayRows+
+      '<div class="bill-total">'+
+        '<div>'+
+          '<div class="bill-total-label">月合計（基本+送迎）</div>'+
+          '<div style="font-size:11px;color:var(--green)">国保請求: '+fYen(d.totKokho)+' ／ 利用者負担: '+fYen(d.totUser)+'</div>'+
+          '<div style="font-size:11px;color:var(--text2)">送迎費合計: '+fYen(d.totTransport)+'</div>'+
+        '</div>'+
+        '<div class="bill-total-val">'+fYen(d.totFee)+'</div>'+
+      '</div>'+
     '</div>';
   }).join('');
-
-  window._billData = byUser;
+  window._billData=byUser;
 }
 
-// 様式第二用CSV（国保連提出用の項目に合わせた形式）
 function exportBillCSV() {
-  var month = document.getElementById('bill-month').value;
-  var byUser = window._billData;
-  if (!byUser || !Object.keys(byUser).length) { alert('データがありません'); return; }
-
-  var yr = month.split('-')[0];
-  var mo = month.split('-')[1];
-  var reiwa = parseInt(yr) - 2018; // 令和換算
-
-  var h = '【様式第二 明細書 入力用データ】\n' +
-    '都道府県等番号,受給者証番号,給付決定保護者氏名(フリガナ),障害児氏名(フリガナ),地域区分,利用者負担上限月額,サービス種別,サービスコード,単位数,回数,サービス単位数,費用合計,給付費請求額,利用者負担額,請求年月';
-
-  var rows = [];
-  Object.values(byUser).forEach(function(d) {
-    var u = d.u;
-    d.days.forEach(function(day) {
-      var calc = day.calc;
-      if (!calc.kubun) return;
-      rows.push(
-        '45' + // 宮崎県コード
-        ',' + (u.jukyusha||'') +
-        ',' + (u.parent||'') +
-        ',' + (u.kana||u.name) +
-        ',その他(10円)' +
-        ',' + (u.limit||0) +
-        ',放課後等デイサービス' +
-        ',' + SERVICE_CODE_PREFIX + '-' + calc.kubun.code +
-        ',' + calc.kubun.units +
-        ',1' + // 回数
-        ',' + calc.kubun.units +
-        ',' + calc.totalFee +
-        ',' + calc.kokhoFee +
-        ',' + calc.userBurden +
-        ',令和' + reiwa + '年' + parseInt(mo) + '月'
+  var month=document.getElementById('bill-month').value;
+  var byUser=window._billData;
+  if (!byUser||!Object.keys(byUser).length) { alert('データがありません'); return; }
+  var yr=month.split('-')[0], mo=month.split('-')[1];
+  var reiwa=parseInt(yr)-2018;
+  var capCode={a:'(a)',b:'(b)',c:'(c)'}[capacity];
+  var lines=[
+    '【様式第二 明細書 入力用データ】',
+    '都道府県等番号,受給者証番号,給付決定保護者氏名,障害児氏名(カナ),地域区分,1単位単価,利用者負担上限月額,サービス種別コード,サービスコード,サービス内容略称,単位数,回数,サービス単位数,費用合計,給付費請求額,利用者負担額,日数,請求年月'
+  ];
+  Object.values(byUser).forEach(function(d){
+    var u=d.u, dayCount=d.days.length;
+    // 基本報酬（日ごと）
+    d.days.forEach(function(day){
+      var c=day.calc;
+      if (!c.kubun) return;
+      lines.push(
+        '45,'+
+        (u.jukyusha||'')+','+
+        (u.parent||'')+','+
+        (u.kana||u.name)+','+
+        'その他,'+
+        UNIT_PRICE+','+
+        (u.limit||0)+','+
+        '63,'+
+        '63G3XX'+','+
+        '放デイ'+c.kubun.label+'四'+capCode+','+
+        c.baseUnits+',1,'+c.baseUnits+','+
+        c.baseFee+','+c.kokhoFee+','+
+        Math.floor(c.baseFee*0.1)+',1,'+
+        '令和'+reiwa+'年'+parseInt(mo)+'月'
       );
-      // 送迎加算行
-      if (calc.pickUnits > 0) {
-        rows.push(
-          '45,' + (u.jukyusha||'') + ',' + (u.parent||'') + ',' + (u.kana||u.name) +
-          ',その他(10円),' + (u.limit||0) +
-          ',放課後等デイサービス,63-G601（迎え送迎加算）,' + calc.pickUnits + ',1,' + calc.pickUnits +
-          ',' + (calc.pickUnits*UNIT_PRICE) + ',' + Math.floor(calc.pickUnits*UNIT_PRICE*0.9) + ',' + Math.ceil(calc.pickUnits*UNIT_PRICE*0.1) +
-          ',令和' + reiwa + '年' + parseInt(mo) + '月'
+      // 送迎加算（片道ずつ）
+      if (c.pickFee>0) {
+        lines.push(
+          '45,'+(u.jukyusha||'')+','+(u.parent||'')+','+(u.kana||u.name)+','+
+          'その他,'+UNIT_PRICE+','+(u.limit||0)+','+
+          '63,63G601,迎え送迎加算,54,1,54,'+
+          c.pickFee+','+Math.floor(c.pickFee*0.9)+','+Math.ceil(c.pickFee*0.1)+',1,'+
+          '令和'+reiwa+'年'+parseInt(mo)+'月'
         );
       }
-      if (calc.dropUnits > 0) {
-        rows.push(
-          '45,' + (u.jukyusha||'') + ',' + (u.parent||'') + ',' + (u.kana||u.name) +
-          ',その他(10円),' + (u.limit||0) +
-          ',放課後等デイサービス,63-G602（送り送迎加算）,' + calc.dropUnits + ',1,' + calc.dropUnits +
-          ',' + (calc.dropUnits*UNIT_PRICE) + ',' + Math.floor(calc.dropUnits*UNIT_PRICE*0.9) + ',' + Math.ceil(calc.dropUnits*UNIT_PRICE*0.1) +
-          ',令和' + reiwa + '年' + parseInt(mo) + '月'
+      if (c.dropFee>0) {
+        lines.push(
+          '45,'+(u.jukyusha||'')+','+(u.parent||'')+','+(u.kana||u.name)+','+
+          'その他,'+UNIT_PRICE+','+(u.limit||0)+','+
+          '63,63G602,送り送迎加算,54,1,54,'+
+          c.dropFee+','+Math.floor(c.dropFee*0.9)+','+Math.ceil(c.dropFee*0.1)+',1,'+
+          '令和'+reiwa+'年'+parseInt(mo)+'月'
         );
       }
     });
   });
-
-  dlCSV('\uFEFF' + [h].concat(rows).join('\n'), 'HAPPYWORKS_様式第二_' + month + '.csv');
+  dlCSV('\uFEFF'+lines.join('\n'),'HAPPYWORKS_様式第二_'+month+'.csv');
 }
 
-// 請求まとめCSV（利用者ごと月次サマリー）
 function exportSummaryCSV() {
-  var month = document.getElementById('bill-month').value;
-  var byUser = window._billData;
-  if (!byUser || !Object.keys(byUser).length) { alert('データがありません'); return; }
-
-  var h = '受給者証番号,障害児氏名,保護者氏名,校舎,利用日数,合計単位数,総費用,利用者負担額,国保請求額,負担上限月額';
-  var rows = Object.values(byUser).map(function(d) {
-    var u = d.u;
-    return (u.jukyusha||'') + ',' + u.name + ',' + (u.parent||'') + ',' + u.school + ',' +
-      d.days.length + ',' + d.totUnits + ',' + d.totFee + ',' + d.totUser + ',' + d.totKokho + ',' + (u.limit||0);
+  var month=document.getElementById('bill-month').value;
+  var byUser=window._billData;
+  if (!byUser||!Object.keys(byUser).length) { alert('データがありません'); return; }
+  var h='受給者証番号,障害児氏名,保護者氏名,校舎,利用日数,基本料金合計,送迎費合計,総費用合計,利用者負担額,国保請求額,負担上限月額';
+  var rows=Object.values(byUser).map(function(d){
+    var u=d.u;
+    return (u.jukyusha||'')+','+u.name+','+(u.parent||'')+','+u.school+','+
+      d.days.length+','+d.totBaseFee+','+d.totTransport+','+d.totFee+','+d.totUser+','+d.totKokho+','+(u.limit||0);
   });
-  dlCSV('\uFEFF' + [h].concat(rows).join('\n'), 'HAPPYWORKS_請求まとめ_' + month + '.csv');
+  dlCSV('\uFEFF'+[h].concat(rows).join('\n'),'HAPPYWORKS_請求まとめ_'+month+'.csv');
 }
 
 // ============================================================
-// USER MANAGEMENT
+// USERS
 // ============================================================
-var editUserId = null;
-
 function openUserModal(uid) {
-  editUserId = uid;
-  var isNew = !uid;
-  document.getElementById('user-modal-title').textContent = isNew ? '利用者を追加' : '利用者を編集';
-  document.getElementById('u-delete-btn').style.display = isNew ? 'none' : 'block';
-  var u = uid ? getUser(uid) : {};
-  document.getElementById('u-name').value = u.name || '';
-  document.getElementById('u-kana').value = u.kana || '';
-  document.getElementById('u-school').value = u.school || '';
-  document.getElementById('u-jukyusha').value = u.jukyusha || '';
-  document.getElementById('u-limit').value = u.limit !== undefined ? u.limit : 4600;
-  document.getElementById('u-parent').value = u.parent || '';
-  document.getElementById('u-pick').value = u.pickRide !== undefined ? u.pickRide : 54;
-  document.getElementById('u-drop').value = u.dropRide !== undefined ? u.dropRide : 54;
-  document.getElementById('u-order').value = u.order !== undefined ? u.order : users.length;
+  editUserId=uid;
+  var isNew=!uid;
+  document.getElementById('user-modal-title').textContent=isNew?'利用者を追加':'利用者を編集';
+  document.getElementById('u-delete-btn').style.display=isNew?'none':'block';
+  var u=uid?getUser(uid):{};
+  document.getElementById('u-name').value=u.name||'';
+  document.getElementById('u-kana').value=u.kana||'';
+  document.getElementById('u-school').value=u.school||'';
+  document.getElementById('u-jukyusha').value=u.jukyusha||'';
+  document.getElementById('u-limit').value=u.limit!==undefined?u.limit:4600;
+  document.getElementById('u-parent').value=u.parent||'';
+  document.getElementById('u-kubun-type').value=u.kubunType||'general';
+  document.getElementById('u-pick').value=u.pickFee!==undefined?u.pickFee:500;
+  document.getElementById('u-drop').value=u.dropFee!==undefined?u.dropFee:500;
+  document.getElementById('u-order').value=u.order!==undefined?u.order:users.length;
   document.getElementById('user-overlay').classList.add('open');
 }
-
-function closeUserModal() { document.getElementById('user-overlay').classList.remove('open'); editUserId = null; }
+function closeUserModal() { document.getElementById('user-overlay').classList.remove('open'); editUserId=null; }
 
 function saveUser() {
-  var name = document.getElementById('u-name').value.trim();
-  var school = document.getElementById('u-school').value;
-  if (!name || !school) { alert('氏名と校舎は必須です'); return; }
-  var data = {
-    name: name,
-    kana: document.getElementById('u-kana').value.trim(),
-    school: school,
-    jukyusha: document.getElementById('u-jukyusha').value.trim(),
-    limit: parseInt(document.getElementById('u-limit').value) || 0,
-    parent: document.getElementById('u-parent').value.trim(),
-    pickRide: parseInt(document.getElementById('u-pick').value) || 0,
-    dropRide: parseInt(document.getElementById('u-drop').value) || 0,
-    order: parseInt(document.getElementById('u-order').value) || 0,
+  var name=document.getElementById('u-name').value.trim();
+  var school=document.getElementById('u-school').value;
+  if (!name||!school) { alert('氏名と校舎は必須です'); return; }
+  var data={
+    name:name, kana:document.getElementById('u-kana').value.trim(),
+    school:school, jukyusha:document.getElementById('u-jukyusha').value.trim(),
+    limit:parseInt(document.getElementById('u-limit').value)||0,
+    parent:document.getElementById('u-parent').value.trim(),
+    kubunType:document.getElementById('u-kubun-type').value,
+    pickFee:parseInt(document.getElementById('u-pick').value)||0,
+    dropFee:parseInt(document.getElementById('u-drop').value)||0,
+    order:parseInt(document.getElementById('u-order').value)||0
   };
-  if (editUserId) {
-    var u = getUser(editUserId);
-    Object.assign(u, data);
-    // ログのkana等も更新
-    logs.forEach(function(l) { if (l.uid === editUserId) { l._uname = data.name; } });
-  } else {
-    data.id = 'U' + Date.now();
-    users.push(data);
-  }
-  users.sort(function(a, b) { return a.order - b.order; });
-  save('u', users); save('l', logs);
+  if (editUserId) { var u=getUser(editUserId); Object.assign(u,data); }
+  else { data.id='U'+Date.now(); users.push(data); }
+  users.sort(function(a,b){return a.order-b.order;}); save('u',users); save('l',logs);
   closeUserModal(); renderUsers();
 }
 
 function deleteUser() {
-  if (!confirm('削除しますか？この利用者の打刻記録も全て削除されます。')) return;
-  users = users.filter(function(u) { return u.id !== editUserId; });
-  logs = logs.filter(function(l) { return l.uid !== editUserId; });
-  save('u', users); save('l', logs);
-  closeUserModal(); renderUsers();
+  if (!confirm('削除しますか？打刻記録も全て削除されます。')) return;
+  users=users.filter(function(u){return u.id!==editUserId;});
+  logs=logs.filter(function(l){return l.uid!==editUserId;});
+  save('u',users); save('l',logs); closeUserModal(); renderUsers();
 }
 
 function renderUsers() {
-  var el = document.getElementById('users-list');
-  var empty = document.getElementById('users-empty');
-  var sorted = users.slice().sort(function(a, b) { return a.order - b.order; });
-  if (!sorted.length) { el.innerHTML = ''; empty.style.display = 'block'; return; }
-  empty.style.display = 'none';
-  el.innerHTML = sorted.map(function(u, idx) {
-    var realIdx = users.indexOf(u);
-    return '<div style="background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
-        '<div>' +
-          '<div style="font-weight:700;font-size:15px">' + u.name + '</div>' +
-          '<div style="font-size:11px;color:var(--text2);margin-top:2px">' + u.kana + ' / ' + u.school + '</div>' +
-        '</div>' +
-        '<div style="display:flex;align-items:center;gap:6px">' +
-          '<div class="order-btns">' +
-            (realIdx > 0 ? '<button class="ob" onclick="moveUserList(' + realIdx + ',-1)">↑</button>' : '') +
-            (realIdx < users.length - 1 ? '<button class="ob" onclick="moveUserList(' + realIdx + ',1)">↓</button>' : '') +
-          '</div>' +
-          '<button class="btn btn-y btn-sm" onclick="openUserModal(\'' + u.id + '\')">✏️ 編集</button>' +
-        '</div>' +
-      '</div>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:var(--text2)">' +
-        '<div>受給者証: <span style="color:var(--text);font-family:var(--mono)">' + (u.jukyusha||'未設定') + '</span></div>' +
-        '<div>上限月額: <span style="color:var(--text)">' + fYen(u.limit||0) + '</span></div>' +
-        '<div>迎え加算: <span style="color:var(--blue)">' + (u.pickRide||0) + '単位</span></div>' +
-        '<div>送り加算: <span style="color:var(--blue)">' + (u.dropRide||0) + '単位</span></div>' +
-      '</div>' +
+  var el=document.getElementById('users-list');
+  var empty=document.getElementById('users-empty');
+  var sorted=users.slice().sort(function(a,b){return a.order-b.order;});
+  if (!sorted.length) { el.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  el.innerHTML=sorted.map(function(u){
+    var realIdx=users.indexOf(u);
+    return '<div style="background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px">'+
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">'+
+        '<div>'+
+          '<div style="font-weight:700;font-size:15px">'+u.name+'</div>'+
+          '<div style="font-size:11px;color:var(--text2);margin-top:2px">'+u.kana+' ／ '+u.school+'</div>'+
+        '</div>'+
+        '<div style="display:flex;align-items:center;gap:6px">'+
+          '<div class="order-btns">'+
+            (realIdx>0?'<button class="ob" onclick="moveUserList('+realIdx+',-1)">↑</button>':'')+
+            (realIdx<users.length-1?'<button class="ob" onclick="moveUserList('+realIdx+',1)">↓</button>':'')+
+          '</div>'+
+          '<button class="btn btn-y btn-sm" onclick="openUserModal(\''+u.id+'\')">✏️ 編集</button>'+
+        '</div>'+
+      '</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:var(--text2)">'+
+        '<div>受給者証: <span style="color:var(--text);font-family:var(--mono)">'+(u.jukyusha||'未設定')+'</span></div>'+
+        '<div>上限月額: <span style="color:var(--text)">'+fYen(u.limit||0)+'</span></div>'+
+        '<div>迎え送迎費: <span style="color:var(--blue)">'+fYen(u.pickFee||0)+'</span></div>'+
+        '<div>送り送迎費: <span style="color:var(--blue)">'+fYen(u.dropFee||0)+'</span></div>'+
+      '</div>'+
     '</div>';
   }).join('');
 }
 
-function moveUserList(idx, dir) {
-  var swapIdx = idx + dir;
-  if (swapIdx < 0 || swapIdx >= users.length) return;
-  var tmp = users[idx].order; users[idx].order = users[swapIdx].order; users[swapIdx].order = tmp;
-  users.sort(function(a, b) { return a.order - b.order; });
-  save('u', users); renderUsers();
+function moveUserList(idx,dir) {
+  var si=idx+dir; if(si<0||si>=users.length)return;
+  var t=users[idx].order; users[idx].order=users[si].order; users[si].order=t;
+  users.sort(function(a,b){return a.order-b.order;}); save('u',users); renderUsers();
 }
-
-// ============================================================
-// TIME EDIT LIVE PREVIEW
-// ============================================================
-['te-ar','te-de','te-pk','te-dn'].forEach(function(id) {
-  var el = document.getElementById(id);
-  if (el) el.onchange = updateTePreview;
-});
 
 // ============================================================
 // INIT
 // ============================================================
-(function() {
-  var now = new Date();
-  document.getElementById('rec-date').value = today();
-  document.getElementById('bill-month').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+(function(){
+  // 定員ボタン初期化
+  setCapacity(capacity);
+  var now=new Date();
+  document.getElementById('rec-date').value=today();
+  document.getElementById('bill-month').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
   renderCards();
-  renderBill();
-  setInterval(function() {
-    if (document.getElementById('page-today').classList.contains('active')) renderCards();
-  }, 15000);
+  setInterval(function(){ if(document.getElementById('page-today').classList.contains('active')) renderCards(); },15000);
 })();
 </script>
 </body>
