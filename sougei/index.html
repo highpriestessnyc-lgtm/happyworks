@@ -950,6 +950,8 @@ location.reload();
 // - 事業所アカウントごとに org_state 1行へ {u,l,set} を保存
 // - RLSで他事業所のデータは読めない・書けない
 // - localStorage はキャッシュ。通信断でも打刻は止まらない
+// - キャッシュは事業所アカウントに紐付け、別アカウントでは必ず消してから読む
+//   （ログアウト後に前事業所のデータが残り、別事業所へ混入するのを防ぐ）
 // ============================================================
 var SUPABASE_URL = 'https://slqftrvijjzxdwxvbzah.supabase.co';
 var SUPABASE_ANON_KEY = 'sb_publishable_m2UYYDsCBPsUfBJBLkHCUQ_kVi5e2vT';
@@ -958,6 +960,15 @@ try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catc
 
 var _localSave = save;
 save = function(k, d){ _localSave(k, d); queueSync(); };
+
+var CACHE_OWNER_KEY = 'sg1_owner';
+function clearLocalCache(){
+  ['u','l','set'].forEach(function(k){ localStorage.removeItem('sg1_' + k); });
+  localStorage.removeItem(CACHE_OWNER_KEY);
+}
+function hasLocalCache(){
+  return ['u','l','set'].some(function(k){ return localStorage.getItem('sg1_' + k) !== null; });
+}
 
 function setSyncStatus(t){ var el=document.getElementById('sync-status'); if(el) el.textContent=t; }
 function queueSync(){
@@ -988,7 +999,8 @@ function pullCloud(){
         _localSave('u', users); _localSave('l', logs); _localSave('set', settings);
         setSyncStatus('☁️ 同期済み');
       } else {
-        // 初回ログイン: 端末のデータをクラウドへ移行
+        // 初回ログイン: この端末でこのアカウント用に用意された初期データを登録
+        // （別アカウントのキャッシュは showApp で消去済みのため混入しない）
         setSyncStatus('☁️ 初期データを登録中…');
         pushCloud();
       }
@@ -997,6 +1009,16 @@ function pullCloud(){
     });
 }
 function showApp(user){
+  // 端末キャッシュの持ち主がこのアカウントでなければ、読む前に消して読み直す。
+  // 持ち主不明の旧キャッシュも安全側で消す（クラウド側のデータは残る）。
+  var owner = localStorage.getItem(CACHE_OWNER_KEY);
+  if(owner !== user.id && (owner !== null || hasLocalCache())){
+    clearLocalCache();
+    localStorage.setItem(CACHE_OWNER_KEY, user.id);
+    location.reload();
+    return;
+  }
+  localStorage.setItem(CACHE_OWNER_KEY, user.id);
   cloudUser = user;
   document.getElementById('login-screen').style.display = 'none';
   var bar = document.getElementById('sync-bar');
@@ -1026,9 +1048,27 @@ function doLogin(){
   });
 }
 function doLogout(){
-  if(!confirm('ログアウトしますか？')) return;
-  var done = function(){ location.reload(); };
-  if(sb) sb.auth.signOut().then(done).catch(done); else done();
+  if(!confirm('ログアウトしますか？（この端末の表示データも消えます）')) return;
+  clearTimeout(syncTimer);
+  var finish = function(){
+    clearLocalCache();
+    var done = function(){ location.reload(); };
+    if(sb) sb.auth.signOut().then(done).catch(done); else done();
+  };
+  // 未同期分を先にクラウドへ送ってから端末キャッシュを消す
+  if(sb && cloudUser && cloudReady){
+    var payload = { u: users, l: logs, set: settings };
+    sb.from('sougei_org_state').upsert({ org_id: cloudUser.id, data: payload, updated_at: new Date().toISOString() })
+      .then(function(r){
+        if(r.error && !confirm('クラウドへ保存できませんでした。このままログアウトすると未保存分は消えます。続けますか？')) return;
+        finish();
+      })
+      .catch(function(){
+        if(confirm('通信できないためクラウドへ保存できませんでした。このままログアウトすると未保存分は消えます。続けますか？')) finish();
+      });
+  } else {
+    finish();
+  }
 }
 document.getElementById('login-pass').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
 // 既存セッションがあれば自動ログイン
