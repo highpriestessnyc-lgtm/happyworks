@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お手伝いPay</title>
+<meta name="theme-color" content="#e60023">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f4f6;color:#1c1c1e;padding-bottom:env(safe-area-inset-bottom)}
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px 40px}
+  header{background:linear-gradient(160deg,#ff2b3a,#d9001b 70%);color:#fff;margin:0 -14px;padding:calc(14px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 26px 26px;box-shadow:0 6px 20px rgba(217,0,27,.35);position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-50px;top:-70px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.14)}
+  .appname{font-weight:800;font-size:19px;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+  .sync{font-size:11px;font-weight:600;background:rgba(255,255,255,.22);padding:3px 9px;border-radius:99px}
+  .tabs{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1}
+  .tab{flex:1;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font-size:19px;font-weight:800;padding:11px 0;border-radius:16px;cursor:pointer}
+  .tab small{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:2px}
+  .tab.active{background:#fff;color:#d9001b;border-color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .bal-label{margin-top:18px;font-size:13px;font-weight:700;opacity:.92;position:relative;z-index:1}
+  .balance{font-size:56px;font-weight:900;line-height:1.08;letter-spacing:.01em;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+  .balance .yen{font-size:30px;margin-right:2px}
+  .today{font-size:13px;font-weight:700;opacity:.95;position:relative;z-index:1}
+  .bubble{position:absolute;right:26px;top:118px;background:#fff;color:#d9001b;font-weight:900;font-size:22px;padding:6px 14px;border-radius:99px;opacity:0;pointer-events:none;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+  .bubble.show{animation:rise 1.15s ease-out forwards}
+  @keyframes rise{0%{opacity:0;transform:translateY(14px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.08)}35%{transform:translateY(-4px) scale(1)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+  .coin{position:absolute;font-size:24px;pointer-events:none;z-index:3;animation:burst 1s ease-out forwards}
+  @keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(160deg)}}
+  .actions{display:flex;gap:10px;margin-top:16px}
+  .act{flex:1;border:none;border-radius:16px;padding:14px 0;font-size:16px;font-weight:800;cursor:pointer;background:#fff;color:#1c1c1e;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+  .act:active{transform:scale(.97)}
+  .act.spend{background:#1c1c1e;color:#fff}
+  .act:disabled{opacity:.38}
+  h2{font-size:16px;margin:24px 2px 10px;display:flex;justify-content:space-between;align-items:center}
+  .edit-toggle{border:none;background:#e9e9ee;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:800;cursor:pointer}
+  .edit-toggle.on{background:#d9001b;color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .tile{border:none;text-align:left;border-radius:20px;padding:16px 14px 14px;cursor:pointer;background:#fff;box-shadow:0 2px 9px rgba(0,0,0,.06);position:relative;min-height:118px}
+  .tile:active{transform:scale(.96)}
+  .tile .icon{font-size:36px;line-height:1.15;display:block}
+  .tile .name{font-size:16px;font-weight:800;margin-top:7px;display:block;line-height:1.3}
+  .tile .amt{font-size:15px;font-weight:900;margin-top:3px;display:block}
+  .tile .bar{position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:20px 0 0 20px}
+  .tile .pencil{position:absolute;right:9px;top:9px;background:#1c1c1e;color:#fff;border-radius:50%;width:27px;height:27px;display:none;align-items:center;justify-content:center;font-size:14px}
+  body.editing .tile .pencil{display:flex}
+  .add{width:100%;margin-top:11px;border:2.5px dashed #c7c7cc;background:transparent;border-radius:20px;padding:17px 0;font-size:16px;font-weight:800;color:#555;cursor:pointer}
+  .hist{background:#fff;border-radius:20px;padding:6px 16px;box-shadow:0 2px 9px rgba(0,0,0,.06)}
+  .hist .day{font-size:12px;font-weight:800;color:#8a8a8e;padding:12px 0 4px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:15px}
+  .row:last-child{border-bottom:none}
+  .row .t{color:#8a8a8e;font-size:12px;margin-left:7px}
+  .row .plus{color:#d9001b;font-weight:900;font-variant-numeric:tabular-nums}
+  .row .minus{color:#1c1c1e;font-weight:900;font-variant-numeric:tabular-nums}
+  .empty{color:#8a8a8e;font-size:14px;padding:16px 0;text-align:center}
+  footer{text-align:center;color:#b0b0b5;font-size:11px;margin-top:26px}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+  .overlay.open{display:flex}
+  .sheet{background:#fff;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+  .sheet h3{margin:0 0 16px;font-size:19px}
+  .sheet label{font-size:13px;font-weight:800;color:#555;display:block;margin:14px 0 6px}
+  .sheet input[type=text],.sheet input[type=number]{width:100%;font-size:19px;font-weight:700;padding:13px 14px;border:2px solid #e3e3e8;border-radius:14px;outline:none}
+  .sheet input:focus{border-color:#d9001b}
+  .choices{display:flex;flex-wrap:wrap;gap:8px}
+  .choice{border:2px solid #e3e3e8;background:#fff;border-radius:14px;font-size:24px;width:52px;height:52px;cursor:pointer}
+  .choice.sel{border-color:#d9001b;background:#ffe9eb}
+  .swatch{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+  .swatch.sel{border-color:#1c1c1e}
+  .err{color:#d9001b;font-size:13px;font-weight:800;min-height:18px;margin-top:10px}
+  .sheet .btns{display:flex;gap:10px;margin-top:8px}
+  .btn{flex:1;border:none;border-radius:16px;padding:15px 0;font-size:16px;font-weight:900;cursor:pointer}
+  .btn.primary{background:#d9001b;color:#fff}
+  .btn.ghost{background:#efeff2}
+  .btn.danger{background:#fff;color:#d9001b;border:2px solid #ffd3d8;flex:0 0 92px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="hdr">
+    <div class="appname"><span>お手伝いPay</span><span class="sync" id="sync">よみこみ中…</span></div>
+    <div class="tabs">
+      <button class="tab" id="tab-maasa">まあさ<small id="tabbal-maasa">¥0</small></button>
+      <button class="tab" id="tab-mahi">まひ<small id="tabbal-mahi">¥0</small></button>
+    </div>
+    <div class="bal-label" id="bal-label">まあさの ざんだか</div>
+    <div class="balance"><span class="yen">¥</span><span id="balance">0</span></div>
+    <div class="today" id="today"></div>
+    <div class="bubble" id="bubble"></div>
+  </header>
+
+  <div class="actions">
+    <button class="act spend" id="btn-spend">💸 つかう</button>
+    <button class="act" id="btn-undo">↩️ まちがえた</button>
+  </div>
+
+  <h2>お手伝い <button class="edit-toggle" id="edit-toggle">✏️ へんしゅう</button></h2>
+  <div class="grid" id="grid"></div>
+  <button class="add" id="btn-add">＋ お手伝いをふやす</button>
+
+  <h2>きろく</h2>
+  <div class="hist" id="hist"></div>
+  <footer>お手伝いPay v1.0 ・ URLを知っている人は編集できます</footer>
+</div>
+
+<div class="overlay" id="ov-chore">
+  <div class="sheet">
+    <h3 id="chore-title">お手伝いをふやす</h3>
+    <label>なまえ</label>
+    <input type="text" id="f-name" maxlength="20" placeholder="れい：玄関そうじ">
+    <label>きんがく（円）</label>
+    <input type="number" id="f-amount" inputmode="numeric" min="1" max="100000" placeholder="100">
+    <label>アイコン</label>
+    <div class="choices" id="f-icons"></div>
+    <label>いろ</label>
+    <div class="choices" id="f-colors"></div>
+    <div class="err" id="chore-err"></div>
+    <div class="btns">
+      <button class="btn danger" id="chore-delete" style="display:none">けす</button>
+      <button class="btn ghost" id="chore-cancel">やめる</button>
+      <button class="btn primary" id="chore-save">ほぞん</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-spend">
+  <div class="sheet">
+    <h3 id="spend-title">つかう</h3>
+    <label>きんがく（円）</label>
+    <input type="number" id="s-amount" inputmode="numeric" min="1" placeholder="100">
+    <label>メモ（なくてもOK）</label>
+    <input type="text" id="s-memo" maxlength="20" placeholder="れい：おかし">
+    <div class="err" id="spend-err"></div>
+    <div class="btns">
+      <button class="btn ghost" id="spend-cancel">やめる</button>
+      <button class="btn primary" id="spend-save">つかった！</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var SUPABASE_URL = "https://gebjrhwfaoyjgmysplhb.supabase.co";
+var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdlYmpyaHdmYW95amdteXNwbGhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAyOTM0MjAsImV4cCI6MjA5NTg2OTQyMH0.uvRUg94EYo5bKCFJFLjf_bEqA4607gToTDje4HjgauA";
+var KIDS = { maasa: "まあさ", mahi: "まひ" };
+var ICONS = ["🛁","🗑️","🍽️","👕","🧹","💩","🚽","✨","🧺","🪟","🌱","🐶","🍳","🧽","📦","⭐"];
+var COLORS = ["#e60023","#ff8a00","#f5b301","#12b76a","#0091ff","#7c4dff","#ff4fa3","#00b8a9"];
+var DEFAULT_CHORES = [
+  {id:"c-bath",  name:"お風呂掃除",   amount:100, icon:"🛁", color:"#0091ff", order:1, updated_at:1},
+  {id:"c-trash", name:"ゴミ捨て",     amount:50,  icon:"🗑️", color:"#12b76a", order:2, updated_at:1},
+  {id:"c-dish",  name:"お皿洗い",     amount:100, icon:"🍽️", color:"#ff8a00", order:3, updated_at:1},
+  {id:"c-laundry",name:"洗濯物畳",    amount:100, icon:"👕", color:"#7c4dff", order:4, updated_at:1},
+  {id:"c-floor", name:"床雑巾",       amount:100, icon:"🧹", color:"#f5b301", order:5, updated_at:1},
+  {id:"c-unko",  name:"りょうまのうんこ", amount:30, icon:"💩", color:"#ff4fa3", order:6, updated_at:1},
+  {id:"c-toilet",name:"りょうまのトイレ", amount:40, icon:"🚽", color:"#00b8a9", order:7, updated_at:1}
+];
+var state = { chores: JSON.parse(JSON.stringify(DEFAULT_CHORES)), tx: [] };
+var kid = localStorage.getItem("otetsudai_kid") || "maasa";
+if (!KIDS[kid]) kid = "maasa";
+var editing = false, editingId = null, selIcon = ICONS[7], selColor = COLORS[0];
+var shownBalance = 0, animTimer = null, dirty = false, syncing = false;
+
+function $(id){ return document.getElementById(id); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,9); }
+function fmt(n){ return n.toLocaleString("ja-JP"); }
+function balanceOf(k){
+  var s = 0;
+  state.tx.forEach(function(t){ if (t.kid === k && !t.deleted) s += (t.type === "earn" ? t.amount : -t.amount); });
+  return s;
+}
+function todayEarned(k){
+  var d = new Date(); d.setHours(0,0,0,0);
+  var s = 0;
+  state.tx.forEach(function(t){ if (t.kid === k && !t.deleted && t.type === "earn" && t.ts >= d.getTime()) s += t.amount; });
+  return s;
+}
+function cacheSave(){ try{ localStorage.setItem("otetsudai_state", JSON.stringify(state)); }catch(e){} }
+function cacheLoad(){
+  try{
+    var raw = localStorage.getItem("otetsudai_state");
+    if (raw){ var s = JSON.parse(raw); if (s && s.chores && s.tx) state = s; }
+  }catch(e){}
+}
+
+/* ---- merge: tx は id で union（deleted 優先）、chores は updated_at が新しい方 ---- */
+function mergeData(a, b){
+  if (!a) return b; if (!b) return a;
+  var txMap = {};
+  (a.tx||[]).concat(b.tx||[]).forEach(function(t){
+    var cur = txMap[t.id];
+    if (!cur) txMap[t.id] = t;
+    else if (t.deleted && !cur.deleted) txMap[t.id] = t;
+  });
+  var chMap = {};
+  (a.chores||[]).concat(b.chores||[]).forEach(function(c){
+    var cur = chMap[c.id];
+    if (!cur || (c.updated_at||0) >= (cur.updated_at||0)) chMap[c.id] = c;
+  });
+  return { chores: Object.values(chMap), tx: Object.values(txMap).sort(function(x,y){return x.ts-y.ts;}) };
+}
+
+/* ---- Supabase REST ---- */
+function headers(extra){
+  var h = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
+  if (extra) for (var k in extra) h[k] = extra[k];
+  return h;
+}
+function fetchRemote(){
+  return fetch(SUPABASE_URL + "/rest/v1/otetsudai_state?id=eq.1&select=data", { headers: headers() })
+    .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function(rows){ return rows.length ? rows[0].data : null; });
+}
+function pushRemote(data){
+  return fetch(SUPABASE_URL + "/rest/v1/otetsudai_state", {
+    method: "POST",
+    headers: headers({ "Prefer": "resolution=merge-duplicates,return=minimal" }),
+    body: JSON.stringify({ id: 1, data: data, updated_at: new Date().toISOString() })
+  }).then(function(r){ if (!r.ok) throw new Error("http " + r.status); });
+}
+function setSync(txt){ $("sync").textContent = txt; }
+
+function syncNow(){
+  if (syncing) { dirty = true; return Promise.resolve(false); }
+  syncing = true; setSync("同期中…");
+  return fetchRemote().then(function(remote){
+    state = mergeData(remote, state);
+    cacheSave(); render(false);
+    return pushRemote(state);
+  }).then(function(){
+    dirty = false; setSync("保存済み ✓");
+    return true;
+  }).catch(function(){
+    dirty = true; setSync(navigator.onLine ? "未接続（端末に保存中）" : "オフライン（端末に保存中）");
+    return false;
+  }).then(function(ok){
+    syncing = false;
+    if (dirty && ok) return syncNow();
+    return ok;
+  });
+}
+function pullOnly(){
+  if (syncing) return;
+  fetchRemote().then(function(remote){
+    if (!remote) { setSync("保存済み ✓"); return; }
+    var before = JSON.stringify(state);
+    state = mergeData(remote, state);
+    if (JSON.stringify(state) !== before){ cacheSave(); render(true); }
+    if (!dirty) setSync("保存済み ✓");
+  }).catch(function(){ if (!dirty) setSync("未接続（端末に保存中）"); });
+}
+function commit(){ cacheSave(); render(true); dirty = true; syncNow(); }
+
+/* ---- render ---- */
+function animateBalance(to){
+  var from = shownBalance, start = performance.now(), dur = 650;
+  if (animTimer) cancelAnimationFrame(animTimer);
+  function step(now){
+    var p = Math.min(1, (now - start) / dur);
+    var e = 1 - Math.pow(1 - p, 3);
+    shownBalance = Math.round(from + (to - from) * e);
+    $("balance").textContent = fmt(shownBalance);
+    if (p < 1) animTimer = requestAnimationFrame(step);
+  }
+  animTimer = requestAnimationFrame(step);
+}
+function render(animate){
+  ["maasa","mahi"].forEach(function(k){
+    $("tab-" + k).classList.toggle("active", k === kid);
+    $("tabbal-" + k).textContent = "¥" + fmt(balanceOf(k));
+  });
+  $("bal-label").textContent = KIDS[kid] + "の ざんだか";
+  var bal = balanceOf(kid);
+  if (animate) animateBalance(bal); else { shownBalance = bal; $("balance").textContent = fmt(bal); }
+  var te = todayEarned(kid);
+  $("today").textContent = te > 0 ? "きょう +" + fmt(te) + "円 ゲット！" : "きょうも がんばろう！";
+  $("btn-undo").disabled = !lastTx(kid);
+
+  var grid = $("grid"); grid.innerHTML = "";
+  state.chores.filter(function(c){ return !c.deleted; })
+    .sort(function(a,b){ return (a.order||0) - (b.order||0) || String(a.id).localeCompare(String(b.id)); })
+    .forEach(function(c){
+      var b = document.createElement("button");
+      b.className = "tile"; b.dataset.id = c.id;
+      b.innerHTML = '<span class="bar" style="background:' + c.color + '"></span>' +
+        '<span class="pencil">✏️</span>' +
+        '<span class="icon">' + c.icon + '</span>' +
+        '<span class="name"></span>' +
+        '<span class="amt" style="color:' + c.color + '">+¥' + fmt(c.amount) + '</span>';
+      b.querySelector(".name").textContent = c.name;
+      b.addEventListener("click", function(){ editing ? openChoreEditor(c) : earn(c); });
+      grid.appendChild(b);
+    });
+
+  var hist = $("hist"); hist.innerHTML = "";
+  var mine = state.tx.filter(function(t){ return t.kid === kid && !t.deleted; })
+    .sort(function(a,b){ return b.ts - a.ts; }).slice(0, 60);
+  if (!mine.length){ hist.innerHTML = '<div class="empty">まだ きろくが ないよ。お手伝いしたら ポチッ！</div>'; return; }
+  var lastDay = "";
+  mine.forEach(function(t){
+    var d = new Date(t.ts);
+    var day = d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日";
+    if (day !== lastDay){
+      lastDay = day;
+      var dh = document.createElement("div"); dh.className = "day"; dh.textContent = day;
+      hist.appendChild(dh);
+    }
+    var row = document.createElement("div"); row.className = "row";
+    var left = document.createElement("span");
+    left.textContent = (t.icon ? t.icon + " " : "") + t.label;
+    var tm = document.createElement("span"); tm.className = "t";
+    tm.textContent = d.getHours() + ":" + String(d.getMinutes()).padStart(2,"0");
+    left.appendChild(tm);
+    var amt = document.createElement("span");
+    amt.className = t.type === "earn" ? "plus" : "minus";
+    amt.textContent = (t.type === "earn" ? "+" : "−") + "¥" + fmt(t.amount);
+    row.appendChild(left); row.appendChild(amt);
+    hist.appendChild(row);
+  });
+}
+function lastTx(k){
+  var mine = state.tx.filter(function(t){ return t.kid === k && !t.deleted; });
+  return mine.length ? mine[mine.length - 1] : null;
+}
+
+/* ---- sound + effects ---- */
+var audioCtx = null;
+function chime(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    [1568, 2093, 2637].forEach(function(f, i){
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      var t0 = audioCtx.currentTime + i * 0.07;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.18, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.45);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(t0); o.stop(t0 + 0.5);
+    });
+  }catch(e){}
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+function fx(amount){
+  var b = $("bubble");
+  b.textContent = "+¥" + fmt(amount);
+  b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+  var hdr = $("hdr");
+  for (var i = 0; i < 10; i++){
+    var c = document.createElement("span");
+    c.className = "coin"; c.textContent = "🪙";
+    c.style.left = (45 + Math.random() * 35) + "%";
+    c.style.top = (120 + Math.random() * 30) + "px";
+    c.style.setProperty("--dx", (Math.random() * 170 - 85) + "px");
+    c.style.setProperty("--dy", (-(50 + Math.random() * 90)) + "px");
+    hdr.appendChild(c);
+    setTimeout(function(el){ el.remove(); }, 1050, c);
+  }
+}
+
+/* ---- actions ---- */
+function earn(c){
+  state.tx.push({ id: uid(), kid: kid, type: "earn", label: c.name, icon: c.icon, amount: c.amount, ts: Date.now() });
+  chime(); fx(c.amount);
+  commit();
+}
+$("btn-undo").addEventListener("click", function(){
+  var t = lastTx(kid);
+  if (!t) return;
+  t.deleted = true;
+  commit();
+});
+["maasa","mahi"].forEach(function(k){
+  $("tab-" + k).addEventListener("click", function(){
+    kid = k; localStorage.setItem("otetsudai_kid", kid);
+    shownBalance = balanceOf(kid);
+    render(false);
+  });
+});
+$("edit-toggle").addEventListener("click", function(){
+  editing = !editing;
+  document.body.classList.toggle("editing", editing);
+  this.classList.toggle("on", editing);
+  this.textContent = editing ? "✓ おわり" : "✏️ へんしゅう";
+});
+
+/* ---- chore editor ---- */
+function buildChoices(){
+  var ic = $("f-icons"); ic.innerHTML = "";
+  ICONS.forEach(function(icon){
+    var b = document.createElement("button");
+    b.className = "choice" + (icon === selIcon ? " sel" : "");
+    b.textContent = icon; b.type = "button";
+    b.addEventListener("click", function(){ selIcon = icon; buildChoices(); });
+    ic.appendChild(b);
+  });
+  var cc = $("f-colors"); cc.innerHTML = "";
+  COLORS.forEach(function(col){
+    var b = document.createElement("button");
+    b.className = "swatch" + (col === selColor ? " sel" : "");
+    b.style.background = col; b.type = "button";
+    b.addEventListener("click", function(){ selColor = col; buildChoices(); });
+    cc.appendChild(b);
+  });
+}
+function openChoreEditor(c){
+  editingId = c ? c.id : null;
+  $("chore-title").textContent = c ? "お手伝いを へんしゅう" : "お手伝いをふやす";
+  $("f-name").value = c ? c.name : "";
+  $("f-amount").value = c ? c.amount : "";
+  selIcon = c ? c.icon : "✨";
+  selColor = c ? c.color : COLORS[state.chores.length % COLORS.length];
+  $("chore-delete").style.display = c ? "" : "none";
+  $("chore-err").textContent = "";
+  buildChoices();
+  $("ov-chore").classList.add("open");
+}
+function closeChore(){ $("ov-chore").classList.remove("open"); }
+$("btn-add").addEventListener("click", function(){ openChoreEditor(null); });
+$("chore-cancel").addEventListener("click", closeChore);
+$("ov-chore").addEventListener("click", function(e){ if (e.target === this) closeChore(); });
+$("chore-save").addEventListener("click", function(){
+  var name = $("f-name").value.trim();
+  var amount = parseInt($("f-amount").value, 10);
+  if (!name){ $("chore-err").textContent = "なまえを いれてね"; return; }
+  if (!amount || amount < 1 || amount > 100000){ $("chore-err").textContent = "きんがくは 1〜100000円で いれてね"; return; }
+  if (editingId){
+    var c = state.chores.find(function(x){ return x.id === editingId; });
+    if (c){ c.name = name; c.amount = amount; c.icon = selIcon; c.color = selColor; c.updated_at = Date.now(); }
+  } else {
+    var maxOrder = state.chores.reduce(function(m,x){ return Math.max(m, x.order||0); }, 0);
+    state.chores.push({ id: "c-" + uid(), name: name, amount: amount, icon: selIcon, color: selColor, order: maxOrder + 1, updated_at: Date.now() });
+  }
+  closeChore(); commit();
+});
+$("chore-delete").addEventListener("click", function(){
+  var c = state.chores.find(function(x){ return x.id === editingId; });
+  if (c){ c.deleted = true; c.updated_at = Date.now(); }
+  closeChore(); commit();
+});
+
+/* ---- spend ---- */
+function closeSpend(){ $("ov-spend").classList.remove("open"); }
+$("btn-spend").addEventListener("click", function(){
+  $("spend-title").textContent = KIDS[kid] + "が つかう（ざんだか ¥" + fmt(balanceOf(kid)) + "）";
+  $("s-amount").value = ""; $("s-memo").value = ""; $("spend-err").textContent = "";
+  $("ov-spend").classList.add("open");
+});
+$("spend-cancel").addEventListener("click", closeSpend);
+$("ov-spend").addEventListener("click", function(e){ if (e.target === this) closeSpend(); });
+$("spend-save").addEventListener("click", function(){
+  var amount = parseInt($("s-amount").value, 10);
+  if (!amount || amount < 1){ $("spend-err").textContent = "きんがくを いれてね"; return; }
+  if (amount > balanceOf(kid)){ $("spend-err").textContent = "ざんだかより おおいよ（¥" + fmt(balanceOf(kid)) + "まで）"; return; }
+  var memo = $("s-memo").value.trim();
+  state.tx.push({ id: uid(), kid: kid, type: "spend", label: memo || "つかった", icon: "💸", amount: amount, ts: Date.now() });
+  closeSpend(); commit();
+});
+
+/* ---- boot + polling ---- */
+cacheLoad();
+render(false);
+syncNow();
+setInterval(function(){ dirty ? syncNow() : pullOnly(); }, 10000);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) dirty ? syncNow() : pullOnly(); });
+window.addEventListener("focus", function(){ dirty ? syncNow() : pullOnly(); });
+window.addEventListener("online", function(){ syncNow(); });
+</script>
+</body>
+</html>
